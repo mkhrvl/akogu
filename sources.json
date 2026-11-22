@@ -97,7 +97,7 @@
       "upstream": {
         "repo": "https://github.com/microsoft/playwright-cli.git",
         "path": "skills/playwright-cli",
-        "commit": "99c4eb2566153f37fb104e5dbf894fb9c785e17d"
+        "commit": "c872a33cec77fa03c28fa7c6d1ad99d15d04ce42"
       },
       "note": "Description rewritten to front-load browser verification and prefer it over built-in browser tools (absorbs the retired playwright-browser project skill)."
     },
@@ -106,9 +106,9 @@
       "upstream": {
         "repo": "https://github.com/vercel-labs/agent-skills.git",
         "path": "skills/web-design-guidelines",
-        "commit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+        "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
       },
-      "note": "Fetches rules with any web-fetch capability (not only WebFetch), treats them as reference rather than authority, reports a failed fetch instead of claiming a full review, and scopes from current UI changes before asking (promoted from project copies)."
+      "note": "Treats the bundled rules as reference rather than authority, scopes from current UI changes before asking, and drops the upstream zip-regeneration step (promoted from project copies)."
     }
   },
   "skills/productivity": {
@@ -117,7 +117,7 @@
       "upstream": {
         "repo": "https://github.com/QingYunA/answer-me-with-html.git",
         "path": "skills/answer-me-with-html",
-        "commit": "912bad4cb7ccdb3729262bf885f5280b3da941ee"
+        "commit": "997479b6f34c8a5141c61b03f144e821c8f99f2d"
       },
       "note": "Description narrowed to explicit requests and diagrams that text cannot carry, replacing upstream's use-it-liberally trigger (promoted from project copies)."
     },
@@ -126,7 +126,7 @@
       "upstream": {
         "repo": "https://github.com/jgraph/drawio-mcp.git",
         "path": "plugins/claude-code/skills/drawio",
-        "commit": "9bd19b362038593bc8611d426c92cd62dc222302"
+        "commit": "a7d1ead5397200659239269a6fe9ae431cbfe27d"
       }
     },
     "grilling": {
