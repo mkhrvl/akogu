@@ -117,7 +117,7 @@
       "upstream": {
         "repo": "https://github.com/QingYunA/answer-me-with-html.git",
         "path": "skills/answer-me-with-html",
-        "commit": "9efd67cc7cafd1117079a8fba2fbaedfd5377336"
+        "commit": "4b65906f31335fd6d55c8811681cd9bd5d53e857"
       },
       "note": "Description narrowed to explicit requests and diagrams that text cannot carry, replacing upstream's use-it-liberally trigger (promoted from project copies)."
     },
@@ -198,7 +198,7 @@
       "upstream": {
         "repo": "https://github.com/github/awesome-copilot.git",
         "path": "skills/git-commit",
-        "commit": "c6c7ee0fccacd621aa968a4aa2a486caafe6e794"
+        "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca"
       }
     },
     "grill-with-docs": {
@@ -315,7 +315,7 @@
       "upstream": {
         "repo": "https://github.com/dotnet/skills.git",
         "path": "plugins/dotnet-diag/skills/analyzing-dotnet-performance",
-        "commit": "9eaf7c5a06c28df63e70268ea9c9363c20a7ca04"
+        "commit": "a546da859c9620cf281a555d4658e837c0951d41"
       },
       "note": "Differs from the recorded commit; not checked whether local or upstream changed."
     },
