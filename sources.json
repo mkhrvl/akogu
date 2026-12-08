@@ -89,7 +89,7 @@
       "upstream": {
         "repo": "https://github.com/GoogleChrome/modern-web-guidance.git",
         "path": "skills/modern-web-guidance",
-        "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6"
+        "commit": "583b65a74d801452949eee62242c1e432b804b1e"
       }
     },
     "playwright-cli": {
@@ -117,7 +117,7 @@
       "upstream": {
         "repo": "https://github.com/QingYunA/answer-me-with-html.git",
         "path": "skills/answer-me-with-html",
-        "commit": "4b65906f31335fd6d55c8811681cd9bd5d53e857"
+        "commit": "dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697"
       },
       "note": "Description narrowed to explicit requests and diagrams that text cannot carry, replacing upstream's use-it-liberally trigger (promoted from project copies)."
     },
@@ -134,7 +134,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/productivity/grilling",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "handoff": {
@@ -142,7 +142,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/productivity/handoff",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "second-opinion": {
@@ -154,7 +154,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/productivity/writing-for-agents",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     }
   },
@@ -164,7 +164,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/code-review",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
       },
       "note": "Rewritten to be tracker- and stack-agnostic; promoted from project copies."
     },
@@ -173,7 +173,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/codebase-design",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "diagnosing-bugs": {
@@ -181,7 +181,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/diagnosing-bugs",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
       },
       "note": "Rewritten to scale phases to the evidence; promoted from project copies. Upstream Redact section applied at the recorded commit."
     },
@@ -190,7 +190,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/domain-modeling",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "git-commit": {
@@ -206,7 +206,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/grill-with-docs",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "implement": {
@@ -214,7 +214,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/implement",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
       },
       "note": "Delegates to testing and code-review; leaves changes uncommitted; promoted from project copies. Explicit invocation only."
     },
@@ -223,7 +223,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/implement-spec",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
       },
       "note": "Implementers build tickets with testing instead of upstream tdd."
     },
@@ -232,7 +232,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/improve-codebase-architecture",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "pr": {
@@ -240,7 +240,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/pr",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "prototype": {
@@ -248,7 +248,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/prototype",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       },
       "note": "Kept because wayfinder calls it for Prototype tickets."
     },
@@ -257,7 +257,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/research",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "retro": {
@@ -265,7 +265,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/retro",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "setup-matt-pocock-skills": {
@@ -273,7 +273,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/setup-matt-pocock-skills",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "testing": {
@@ -289,7 +289,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/to-spec",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "to-tickets": {
@@ -297,7 +297,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/to-tickets",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     },
     "wayfinder": {
@@ -305,7 +305,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/wayfinder",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
     }
   },
