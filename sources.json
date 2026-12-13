@@ -97,7 +97,7 @@
       "upstream": {
         "repo": "https://github.com/microsoft/playwright-cli.git",
         "path": "skills/playwright-cli",
-        "commit": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2"
+        "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0"
       },
       "note": "Description rewritten to front-load browser verification and prefer it over built-in browser tools (absorbs the retired playwright-browser project skill)."
     },
@@ -117,7 +117,7 @@
       "upstream": {
         "repo": "https://github.com/QingYunA/answer-me-with-html.git",
         "path": "skills/answer-me-with-html",
-        "commit": "dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697"
+        "commit": "735ae1ae60beef1b8d148855d6c655fe75752293"
       },
       "note": "Description narrowed to explicit requests and diagrams that text cannot carry, replacing upstream's use-it-liberally trigger (promoted from project copies)."
     },
@@ -126,7 +126,7 @@
       "upstream": {
         "repo": "https://github.com/jgraph/drawio-mcp.git",
         "path": "plugins/claude-code/skills/drawio",
-        "commit": "b7941af5541ba45edb72d6db164302294bf6cb40"
+        "commit": "a180a6306781f224fd7108e0c634b9a9d698202b"
       }
     },
     "grilling": {
@@ -134,7 +134,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/productivity/grilling",
-        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
+        "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd"
       }
     },
     "handoff": {
@@ -273,7 +273,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/setup-matt-pocock-skills",
-        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
+        "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21"
       }
     },
     "testing": {
@@ -305,7 +305,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/wayfinder",
-        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
+        "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21"
       }
     },
     "triage": {
