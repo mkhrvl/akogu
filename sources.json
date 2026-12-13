@@ -307,6 +307,14 @@
         "path": "skills/engineering/wayfinder",
         "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
       }
+    },
+    "triage": {
+      "status": "pristine",
+      "upstream": {
+        "repo": "https://github.com/mattpocock/skills.git",
+        "path": "skills/engineering/triage",
+        "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21"
+      }
     }
   },
   "skills/dotnet": {
