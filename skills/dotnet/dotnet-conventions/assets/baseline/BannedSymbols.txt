@@ -1,0 +1,94 @@
+P:System.DateTime.Now;Inject TimeProvider, and domain types receive the instant as a parameter
+P:System.DateTime.UtcNow;Inject TimeProvider, and domain types receive the instant as a parameter
+P:System.DateTime.Today;Inject TimeProvider, and domain types receive the instant as a parameter
+P:System.DateTimeOffset.Now;Inject TimeProvider, and domain types receive the instant as a parameter
+P:System.DateTimeOffset.UtcNow;Inject TimeProvider, and domain types receive the instant as a parameter
+M:System.Threading.Tasks.Task.Run(System.Action);Await I/O directly, or suppress with the reason only for bounded CPU parallelism
+M:System.Threading.Tasks.Task.Run(System.Action,System.Threading.CancellationToken);Await I/O directly, or suppress with the reason only for bounded CPU parallelism
+M:System.Threading.Tasks.Task.Run(System.Func{System.Threading.Tasks.Task});Await I/O directly, or suppress with the reason only for bounded CPU parallelism
+M:System.Threading.Tasks.Task.Run(System.Func{System.Threading.Tasks.Task},System.Threading.CancellationToken);Await I/O directly, or suppress with the reason only for bounded CPU parallelism
+M:System.Threading.Tasks.Task.Run``1(System.Func{``0});Await I/O directly, or suppress with the reason only for bounded CPU parallelism
+M:System.Threading.Tasks.Task.Run``1(System.Func{``0},System.Threading.CancellationToken);Await I/O directly, or suppress with the reason only for bounded CPU parallelism
+M:System.Threading.Tasks.Task.Run``1(System.Func{System.Threading.Tasks.Task{``0}});Await I/O directly, or suppress with the reason only for bounded CPU parallelism
+M:System.Threading.Tasks.Task.Run``1(System.Func{System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken);Await I/O directly, or suppress with the reason only for bounded CPU parallelism
+P:System.Threading.Tasks.Task`1.Result;Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+P:System.Threading.Tasks.ValueTask`1.Result;Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.Wait;Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.Wait(System.Threading.CancellationToken);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.Wait(System.Int32);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.Wait(System.TimeSpan);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.Wait(System.TimeSpan,System.Threading.CancellationToken);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.Wait(System.Int32,System.Threading.CancellationToken);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[]);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.WaitAll(System.ReadOnlySpan{System.Threading.Tasks.Task});Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[],System.Threading.CancellationToken);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[],System.Int32);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[],System.TimeSpan);Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Runtime.CompilerServices.TaskAwaiter.GetResult;Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Runtime.CompilerServices.TaskAwaiter`1.GetResult;Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Runtime.CompilerServices.ValueTaskAwaiter.GetResult;Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Runtime.CompilerServices.ValueTaskAwaiter`1.GetResult;Await instead, or suppress only in an unchangeable synchronous adapter, naming the constraint
+M:System.Threading.Thread.Sleep(System.Int32);Wait with PeriodicTimer or Task.Delay on the TimeProvider
+M:System.Threading.Thread.Sleep(System.TimeSpan);Wait with PeriodicTimer or Task.Delay on the TimeProvider
+M:System.Net.Http.HttpClient.#ctor;Register a typed or named client through IHttpClientFactory
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler);Register a typed or named client through IHttpClientFactory
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler,System.Boolean);Register a typed or named client through IHttpClientFactory
+T:System.ComponentModel.DataAnnotations.UrlAttribute;Type URLs as Uri and check absoluteness and scheme in an IValidateOptions
+M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration);Use AddOptionsWithValidateOnStart<T>().BindConfiguration(...).ValidateDataAnnotations()
+M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,Microsoft.Extensions.Configuration.IConfiguration);Use AddOptionsWithValidateOnStart<T>().BindConfiguration(...).ValidateDataAnnotations()
+M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration,System.Action{Microsoft.Extensions.Configuration.BinderOptions});Use AddOptionsWithValidateOnStart<T>().BindConfiguration(...).ValidateDataAnnotations()
+M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,Microsoft.Extensions.Configuration.IConfiguration,System.Action{Microsoft.Extensions.Configuration.BinderOptions});Use AddOptionsWithValidateOnStart<T>().BindConfiguration(...).ValidateDataAnnotations()
+M:Dapper.SqlMapper.ExecuteAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.ExecuteReaderAsync(System.Data.Common.DbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.ExecuteReaderAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.ExecuteScalarAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.ExecuteScalarAsync``1(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync(System.Data.IDbConnection,System.Type,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync``1(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync``1(System.Data.IDbConnection,System.String,System.Type[],System.Func{System.Object[],``0},System.Object,System.Data.IDbTransaction,System.Boolean,System.String,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync``3(System.Data.IDbConnection,System.String,System.Func{``0,``1,``2},System.Object,System.Data.IDbTransaction,System.Boolean,System.String,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync``4(System.Data.IDbConnection,System.String,System.Func{``0,``1,``2,``3},System.Object,System.Data.IDbTransaction,System.Boolean,System.String,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync``5(System.Data.IDbConnection,System.String,System.Func{``0,``1,``2,``3,``4},System.Object,System.Data.IDbTransaction,System.Boolean,System.String,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync``6(System.Data.IDbConnection,System.String,System.Func{``0,``1,``2,``3,``4,``5},System.Object,System.Data.IDbTransaction,System.Boolean,System.String,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync``7(System.Data.IDbConnection,System.String,System.Func{``0,``1,``2,``3,``4,``5,``6},System.Object,System.Data.IDbTransaction,System.Boolean,System.String,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryAsync``8(System.Data.IDbConnection,System.String,System.Func{``0,``1,``2,``3,``4,``5,``6,``7},System.Object,System.Data.IDbTransaction,System.Boolean,System.String,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryFirstAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryFirstAsync(System.Data.IDbConnection,System.Type,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryFirstAsync``1(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryFirstOrDefaultAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryFirstOrDefaultAsync(System.Data.IDbConnection,System.Type,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryFirstOrDefaultAsync``1(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QueryMultipleAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QuerySingleAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QuerySingleAsync(System.Data.IDbConnection,System.Type,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QuerySingleAsync``1(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QuerySingleOrDefaultAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QuerySingleOrDefaultAsync(System.Data.IDbConnection,System.Type,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+M:Dapper.SqlMapper.QuerySingleOrDefaultAsync``1(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
+P:FastEndpoints.Endpoint`2.Logger;Inject ILogger<TEndpoint> into _logger
+P:FastEndpoints.Endpoint`2.Config;Inject IOptions<T> of a validated options class
+P:FastEndpoints.Endpoint`2.Env;Inject an options value that describes the behavior, and environment checks belong in composition
+M:FastEndpoints.ServiceResolverClient.Resolve``1;Use constructor injection
+M:FastEndpoints.ServiceResolverClient.Resolve``1(System.String);Use constructor injection
+M:FastEndpoints.ServiceResolverClient.Resolve(System.Type);Use constructor injection
+M:FastEndpoints.ServiceResolverClient.Resolve(System.Type,System.String);Use constructor injection
+M:FastEndpoints.ServiceResolverClient.TryResolve``1;Use constructor injection
+M:FastEndpoints.ServiceResolverClient.TryResolve``1(System.String);Use constructor injection
+M:FastEndpoints.ServiceResolverClient.TryResolve(System.Type);Use constructor injection
+M:FastEndpoints.ServiceResolverClient.TryResolve(System.Type,System.String);Use constructor injection
+M:FastEndpoints.ServiceResolverClient.CreateScope;Use constructor injection
+M:FastEndpoints.Validator`1.Resolve``1;Use constructor injection
+M:FastEndpoints.Validator`1.Resolve``1(System.String);Use constructor injection
+M:FastEndpoints.Validator`1.Resolve(System.Type);Use constructor injection
+M:FastEndpoints.Validator`1.Resolve(System.Type,System.String);Use constructor injection
+M:FastEndpoints.Validator`1.TryResolve``1;Use constructor injection
+M:FastEndpoints.Validator`1.TryResolve``1(System.String);Use constructor injection
+M:FastEndpoints.Validator`1.TryResolve(System.Type);Use constructor injection
+M:FastEndpoints.Validator`1.TryResolve(System.Type,System.String);Use constructor injection
+M:FastEndpoints.Validator`1.CreateScope;Use constructor injection
+T:FastEndpoints.ICommand;Inject the handler directly
+T:FastEndpoints.ICommand`1;Inject the handler directly
+T:FastEndpoints.IEvent;Inject the handler directly
+T:FastEndpoints.IMapper;Map in a private method or a focused mapper in the slice
+M:FastEndpoints.ExceptionHandlerExtensions.UseDefaultExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.Extensions.Logging.ILogger,System.Boolean,System.Boolean,System.Boolean);Use the shared IExceptionHandler that emits the common error format

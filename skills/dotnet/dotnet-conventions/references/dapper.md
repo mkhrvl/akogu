@@ -16,7 +16,7 @@ Without EF Core, register the provider's client once (an `NpgsqlDataSource`, or 
 
 ## Commands
 
-Execute every command through `CommandDefinition` with `cancellationToken:`; Dapper's convenience overloads take no token, and CA2016 cannot see the gap. Call stored procedures by schema-qualified name with `commandType: CommandType.StoredProcedure`.
+Call stored procedures by schema-qualified name with `commandType: CommandType.StoredProcedure`.
 
 ```csharp
 var rows = await connection.QueryAsync<FooListRow>(

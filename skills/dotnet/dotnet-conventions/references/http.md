@@ -84,7 +84,7 @@ Health endpoints: the ServiceDefaults template maps `/health` and `/alive` only 
 
 ## Outbound clients
 
-Register each external system as a typed or named `HttpClient` through `IHttpClientFactory`. The consuming feature owns the port, its narrow contracts, and the options; the `Infrastructure` registration owns the adapter, `AddHttpClient`, base address, authentication handler, serializer settings, timeouts, and resilience. Keep unmanaged `HttpClient` construction out of application code.
+Register each external system as a typed or named `HttpClient` through `IHttpClientFactory`. The consuming feature owns the port, its narrow contracts, and the options; the `Infrastructure` registration owns the adapter, `AddHttpClient`, base address, authentication handler, serializer settings, timeouts, and resilience.
 
 Adapters expose narrow application-facing request and result types behind the port. `HttpResponseMessage`, wire DTOs, vendor errors, serializer attributes, and status interpretation stay inside the adapter. Translate anticipated remote outcomes into operation-specific cases (accepted, rejected, conflict, not found, rate limited, temporarily unavailable); let unexpected transport or protocol failures propagate, or wrap them in an application-neutral exception carrying the original and non-sensitive context.
 

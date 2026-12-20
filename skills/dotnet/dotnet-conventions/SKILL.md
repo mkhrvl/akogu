@@ -14,6 +14,13 @@ The standard for new .NET projects and the yardstick for improving existing ones
 - In an existing repository, established code wins over this skill for the change at hand. Where the repository falls short of a convention here, finish the task in the local style and report the gap as a suggested improvement rather than rewriting unrelated code.
 - `Prefer` is the normal default; a justified alternative may fit better. `Avoid` marks a usually harmful choice. `Do not` is a correctness, security, interoperability, or architectural guardrail. `Must` is required to satisfy a contract.
 
+## Enforced rules
+
+Rules a tool can check live in the enforcement baseline (`assets/baseline/`: analyzer settings, banned APIs, architecture tests, Git hooks), not in the references. Each check's message says what to do instead.
+
+- A repository with the baseline has `BannedSymbols.txt` at its root and an architecture test project. Build, run those tests after a change, and fix the code a check reports. Suppress or exempt only a deliberate deviation, with the reason or ADR beside it.
+- A repository without it: run `scripts/list-enforced-rules.sh` from this skill's directory, apply the listed rules to the code you write, and offer to install the baseline ([project setup](references/project-setup.md#enforcement-baseline)).
+
 ## References
 
 Read every reference whose trigger matches the work before writing code; a change touching several areas reads several.

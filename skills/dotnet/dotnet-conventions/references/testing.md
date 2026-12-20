@@ -5,10 +5,10 @@
 - xUnit v3 on Microsoft Testing Platform.
 - AwesomeAssertions (Apache-2.0) where it improves failure messages; plain `Assert` for trivial checks.
 - NSubstitute (BSD-3-Clause) when a mock is warranted. Mocking internal interfaces needs `<InternalsVisibleTo Include="DynamicProxyGenAssembly2" />` in the production project.
-- Testcontainers for relational and other provider-backed integration tests, with Respawn (Apache-2.0) to reset data between tests. EF Core InMemory is not a relational substitute.
+- Testcontainers for relational and other provider-backed integration tests, with Respawn (Apache-2.0) to reset data between tests.
 - `WebApplicationFactory<TProgram>` for HTTP pipeline tests.
 - `FakeTimeProvider` (`Microsoft.Extensions.Time.Testing`) for time-dependent behavior; no hand-written fixed-time `TimeProvider` subclasses.
-- ArchUnitNET for architecture tests.
+- ArchUnitNET for architecture tests, installed with the [enforcement baseline](project-setup.md#enforcement-baseline).
 
 `global.json` selects the platform (see [project setup](project-setup.md#build-configuration)); each test project is an executable:
 
@@ -41,13 +41,13 @@ Split tests into `*.Tests.Unit`, `*.Tests.Integration`, and `*.Tests.Architectur
 
 - **Unit**: domain rules, normalization, state transitions, validators, isolated application behavior.
 - **Integration**: EF Core mappings, queries, constraints, transactions, and migrations against the real provider; routing, authentication, binding, serialization, error format (including the `application/problem+json` content type on every error path), and status translation through `WebApplicationFactory`; outbound clients against stubbed HTTP.
-- **Architecture**: project references, dependency direction (including the `DbContext` exception), and structural rules.
+- **Architecture**: project references, dependency direction, and every convention a tool can check. Keep each check from passing on an empty match, and give it a message that says what to do instead.
 
 ## Structure and naming
 
 Mirror production feature paths inside each test project. Keep feature-specific builders and fixtures beside their tests; put reusable host factories, database setup, and stubs in a `TestSupport` folder.
 
-Name test classes after the type, feature, or endpoint under test with a `Tests` suffix. Name methods `Operation_outcome_when_condition`, keeping only the condition that distinguishes the behavior: `Create_returns_error_when_code_is_blank`, `Post_persists_foo_and_returns_created`. Disable CA1707 and the `Async` suffix rule for test projects.
+Name test classes after the type, feature, or endpoint under test with a `Tests` suffix. Name methods `Operation_outcome_when_condition`, keeping only the condition that distinguishes the behavior: `Create_returns_error_when_code_is_blank`, `Post_persists_foo_and_returns_created`.
 
 Separate the arrange, act, and assert phases with blank lines rather than phase comments. One primary act per focused test; several assertions on one outcome are fine. Assert expected errors by their catalog code, not their message.
 

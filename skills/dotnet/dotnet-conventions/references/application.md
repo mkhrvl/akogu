@@ -14,7 +14,7 @@ Choose lifetimes by ownership and state:
 
 Resolve scoped services only inside a scope; a hosted service creates and disposes a scope per unit of work.
 
-Declare dependencies in constructors. Express deferred or dynamic selection through a focused factory, keyed-service adapter, or other typed abstraction. Infrastructure may resolve manually only for framework integration, plugin dispatch, dynamic activation, or scope creation (prefer `IServiceScopeFactory`); keep that resolution at the boundary, never pass `IServiceProvider` into application or domain code, and never hold a scoped service beyond its scope.
+Declare dependencies in constructors. Express deferred or dynamic selection through a focused factory, keyed-service adapter, or other typed abstraction. Infrastructure may resolve manually only for framework integration, plugin dispatch, dynamic activation, or scope creation (prefer `IServiceScopeFactory`); keep that resolution at the boundary and never hold a scoped service beyond its scope.
 
 Introduce an interface for an architectural boundary, independent evolution, multiple or dynamic implementations, a decorator, or a replaceable consumer. A stable deterministic component is injected and tested as its concrete type; an interface that exists only to make a class mockable is overhead. Wrap a framework capability only when the wrapper hides meaningful behavior, not a single call.
 
@@ -22,7 +22,7 @@ Introduce an interface for an architectural boundary, independent evolution, mul
 
 Bind related settings to a cohesive, strongly typed options class with the `Options` suffix, and inject it rather than reading configuration keys in application or domain code. Reserve `Settings` for persisted or administrator-editable application settings. A type bound to one fixed section exposes `public const string SectionName`. Name options after their configuration concept; do not share one options type across unrelated integrations because their shapes match.
 
-Register the full chain; `AddOptionsWithValidateOnStart` alone runs no data-annotation validation:
+Register the full chain:
 
 ```csharp
 services.AddOptionsWithValidateOnStart<FooOptions>()
@@ -32,7 +32,7 @@ services.AddOptionsWithValidateOnStart<FooOptions>()
 services.AddSingleton<IValidateOptions<FooOptions>, FooOptionsValidator>();
 ```
 
-Use data annotations for simple required, range, and length rules and `IValidateOptions<TOptions>` for cross-property, conditional, or semantic rules, stating each rule once. Type URLs as `Uri` and validate absoluteness and scheme in the options validator; `[Url]` checks only strings and accepts FTP. Options are binding models: `init` for startup-bound values, `set` where reload or binding needs it; `required` never replaces runtime validation. Give an options type and its validator separate files.
+Use data annotations for simple required, range, and length rules and `IValidateOptions<TOptions>` for cross-property, conditional, or semantic rules, stating each rule once. Type URLs as `Uri` and validate absoluteness and scheme in the options validator. Options are binding models: `init` for startup-bound values, `set` where reload or binding needs it; `required` never replaces runtime validation. Give an options type and its validator separate files.
 
 Read options at runtime through `IOptions<T>` (or the service provider during registration callbacks), never by binding configuration by hand before validation has run. Use `IOptionsSnapshot<T>` only for scoped values refreshed per request, and `IOptionsMonitor<T>` only when a singleton must observe runtime changes. Add reloadability only for a concrete requirement.
 
@@ -56,7 +56,7 @@ Levels: `Debug`/`Trace` for diagnostics; `Information` for meaningful lifecycle,
 
 Attach correlation IDs, request identifiers, and tenant context through scopes or enrichment; add operation-specific identifiers only when relevant and not already ambient. Credentials, tokens, keys, and personal or sensitive payloads are never logged, and request or response bodies stay out by default. Audit history is durable business evidence stored as data, not a log.
 
-Log inline. Reserve source-generated `LoggerMessage` methods for measured high-volume paths or messages reused across call sites, and set CA1848 to `none` so the analyzer does not demand them everywhere.
+Log inline. Reserve source-generated `LoggerMessage` methods for measured high-volume paths or messages reused across call sites.
 
 ## Metrics and tracing
 

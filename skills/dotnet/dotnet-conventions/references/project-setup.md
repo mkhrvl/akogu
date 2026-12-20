@@ -10,10 +10,12 @@ global.json
 Directory.Build.props
 Directory.Packages.props
 .editorconfig
+BannedSymbols.txt                    # calls the build rejects
 .csharpierignore
 .config/dotnet-tools.json
-.husky/                              # pre-commit formatting
+.husky/                              # pre-commit formatting, pre-push verification
 scripts/verify.sh                    # the local mirror of the CI build stage
+scripts/check-migrations.sh          # only with EF Core code-first
 scripts/outdated.sh
 src/<Name>.AppHost/                  # Aspire local orchestration
 src/<Name>.ServiceDefaults/          # health checks, OpenTelemetry, service discovery
@@ -37,102 +39,34 @@ Use the `.slnx` solution format. Start with one application project organized by
 }
 ```
 
-`Directory.Build.props` applies to every project:
-
-```xml
-<Project>
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <AnalysisLevel>latest-recommended</AnalysisLevel>
-    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-  </PropertyGroup>
-</Project>
-```
-
-`Directory.Packages.props` sets `<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>` and holds every package version. It also sets `<CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>`, so a `PackageVersion` entry lifts a vulnerable transitive package that NuGet audit flags without adding a direct reference. NuGet auditing of direct and transitive packages is on by default for `net10.0`.
+`Directory.Build.props` holds the settings shared by every project, and `Directory.Packages.props` every package version. NuGet audits direct and transitive packages by default from `net10.0`; lift a flagged transitive package with a `PackageVersion` entry.
 
 When `nuget.config` lists more than one package source, add `<packageSourceMapping>` so each package ID pattern resolves from exactly one source (private prefixes to the private feed, `*` to nuget.org).
 
 Warnings stay warnings locally so work in progress builds, and fail in CI: `scripts/verify.sh` and the CI build pass `-p:TreatWarningsAsErrors=true` to the build that performs the restore, so NuGet audit warnings fail too. `.editorconfig` severities decide what counts: `suggestion` never fails, `warning` fails CI. A newly published advisory then fails CI until the package is updated.
 
-## Analyzers and licenses
+## Enforcement baseline
 
-The built-in .NET analyzers (`AnalysisLevel` above) are the baseline. Add a third-party analyzer package only when its license permits commercial use and AI coding agents reading its diagnostics. Do not add `SonarAnalyzer.CSharp` to new projects: the SONAR Source-Available License excludes AI tools ingesting or interpreting its output. Keep it where a project already has it, and use Sonar's own MCP server for agent access to Sonar analysis.
+Install the checks after creating the solution and its application project:
 
-Check the license of every new package or tool before adding it. Known commercial-license traps: FluentAssertions 8+, MediatR and AutoMapper (commercial since 2025), and MassTransit 9+.
-
-## `.editorconfig`
-
-Start from this and add rules only when a convention is mechanically checkable. Naming-rule severities apply only in the IDE; `IDE1006` makes them fail the build.
-
-```ini
-root = true
-
-[*]
-charset = utf-8
-end_of_line = lf
-insert_final_newline = true
-indent_style = space
-indent_size = 4
-
-[*.{json,yml,yaml,props,targets,csproj,slnx}]
-indent_size = 2
-
-[*.cs]
-csharp_style_namespace_declarations = file_scoped:warning
-csharp_style_prefer_primary_constructors = false:suggestion
-csharp_style_var_when_type_is_apparent = true:suggestion
-csharp_style_var_for_built_in_types = false:suggestion
-csharp_style_var_elsewhere = false:suggestion
-dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
-dotnet_diagnostic.IDE0051.severity = warning
-dotnet_diagnostic.IDE0052.severity = warning
-dotnet_diagnostic.IDE0059.severity = warning
-dotnet_diagnostic.IDE1006.severity = warning
-dotnet_diagnostic.CA1848.severity = none
-dotnet_diagnostic.CA1852.severity = warning
-dotnet_code_quality.CA1852.ignore_internalsvisibleto = true
-dotnet_diagnostic.CA2016.severity = warning
-
-dotnet_naming_style.pascal.capitalization = pascal_case
-dotnet_naming_style.underscore_camel.required_prefix = _
-dotnet_naming_style.underscore_camel.capitalization = camel_case
-dotnet_naming_style.async_suffix.required_suffix = Async
-dotnet_naming_style.async_suffix.capitalization = pascal_case
-
-dotnet_naming_symbols.private_constants.applicable_kinds = field
-dotnet_naming_symbols.private_constants.applicable_accessibilities = private
-dotnet_naming_symbols.private_constants.required_modifiers = const
-dotnet_naming_rule.private_constants_pascal.symbols = private_constants
-dotnet_naming_rule.private_constants_pascal.style = pascal
-dotnet_naming_rule.private_constants_pascal.severity = warning
-
-dotnet_naming_symbols.private_fields.applicable_kinds = field
-dotnet_naming_symbols.private_fields.applicable_accessibilities = private
-dotnet_naming_rule.private_fields_underscore.symbols = private_fields
-dotnet_naming_rule.private_fields_underscore.style = underscore_camel
-dotnet_naming_rule.private_fields_underscore.severity = warning
-
-dotnet_naming_symbols.async_methods.applicable_kinds = method
-dotnet_naming_symbols.async_methods.required_modifiers = async
-dotnet_naming_rule.async_methods_suffix.symbols = async_methods
-dotnet_naming_rule.async_methods_suffix.style = async_suffix
-dotnet_naming_rule.async_methods_suffix.severity = warning
-
-[tests/**/*.cs]
-dotnet_diagnostic.CA1707.severity = none
-dotnet_naming_rule.async_methods_suffix.severity = none
-
-[**/Migrations/*.Designer.cs]
-generated_code = true
-
-[**/Migrations/*ModelSnapshot.cs]
-generated_code = true
+```sh
+<skill directory>/scripts/install-baseline.sh <repository> <Name> [<application project>]
 ```
 
-CA1852 enforces the `internal sealed` default; it is off by default and skips any assembly with `InternalsVisibleTo`, which test access requires, unless `ignore_internalsvisibleto` is set. CA2016 enforces passing the caller's cancellation token. The private-constant rule is more specific than the private-field rule, so it takes precedence; private `static readonly` fields follow the `_camelCase` field rule. Migration classes themselves stay analyzer-visible because they may carry hand-written backfills and SQL.
+The script copies `assets/baseline/` without overwriting: merge each file it reports as `kept` by hand, keeping the repository's recorded deviations. Then:
+
+1. Add the architecture test project to the solution and `<InternalsVisibleTo Include="<Name>.Tests.Architecture" />` to the application project.
+2. In `ApplicationCode.cs`, list every application or module assembly. In `PersistenceModelTests.cs`, return the application's contexts, or delete the file without EF Core.
+3. Set the target framework and package versions to the current releases, and the shared branch in `scripts/check-migrations.sh` when it is not `origin/main`.
+4. Run `scripts/verify.sh` until it passes. In an existing repository, agree with the user which findings to fix and which to exempt first: set an unwanted analyzer rule to `none`, and pass a test exemption to `ShouldBeEmpty` with its reason.
+
+Put bans that only this repository needs in `BannedSymbols.<Repo>.txt`; the build reads every `BannedSymbols*.txt`, so `BannedSymbols.txt` stays replaceable from the skill. When a new convention can be checked, add the check instead of a line of guidance.
+
+## Analyzers and licenses
+
+The built-in .NET analyzers and `Microsoft.CodeAnalysis.BannedApiAnalyzers` are the baseline. Add another analyzer package only for a rule they and the architecture tests cannot express, and only when its license permits commercial use and AI coding agents reading its diagnostics. Do not add `SonarAnalyzer.CSharp` to new projects: the SONAR Source-Available License excludes AI tools ingesting or interpreting its output. Keep it where a project already has it, and use Sonar's own MCP server for agent access to Sonar analysis.
+
+Check the license of every new package or tool before adding it; several common .NET libraries turned commercial in a recent major version.
 
 ## Local tools
 
@@ -146,50 +80,9 @@ Pin tools in a local manifest at `.config/dotnet-tools.json` (`dotnet new tool-m
 | Aspire CLI | `aspire.cli` | Creates, runs, and inspects the AppHost (`aspire start`, `aspire ps`); see the `aspire` skill. |
 | EF Core CLI | `dotnet-ef` | Only with EF Core: scaffolds migrations and generates deployment scripts. |
 
-The Husky pre-commit task formats staged C# files as a safety net; formatting still happens during the work, before review.
+The pre-commit hook formats staged C# files as a safety net; formatting still happens during the work, before review. The pre-push hook runs `scripts/verify.sh` and rejects edits to migrations already on the shared branch. `HUSKY=0` skips hooks, for CI or emergencies. In a repository that already uses Node, also scan staged files for secrets with a `secretlint` pre-commit task.
 
-`.husky/task-runner.json`:
-
-```json
-{
-  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
-  "tasks": [
-    {
-      "name": "csharpier-format",
-      "group": "pre-commit",
-      "command": "dotnet",
-      "args": ["csharpier", "format", "${staged}"],
-      "include": ["**/*.cs"]
-    }
-  ]
-}
-```
-
-`.husky/pre-commit`:
-
-```sh
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
-dotnet husky run --group pre-commit
-```
-
-Sourcing `_/husky.sh` makes `HUSKY=0` skip hooks (for CI or emergencies) and loads `~/.huskyrc` for GUI git clients.
-
-## `scripts/verify.sh`
-
-Runs what the CI build stage runs, in `Release`. List only the test projects that exist, and add each new one:
-
-```sh
-#!/usr/bin/env sh
-set -eu
-dotnet tool restore
-dotnet csharpier check .
-dotnet build <Name>.slnx -c Release -p:TreatWarningsAsErrors=true
-dotnet test --project tests/<Name>.Tests.Unit/<Name>.Tests.Unit.csproj -c Release --no-build
-dotnet test --project tests/<Name>.Tests.Architecture/<Name>.Tests.Architecture.csproj -c Release --no-build
-```
-
-Integration tests need Docker and run from a separate script and CI stage. When deployment consumes published output, CI also runs `dotnet publish -c Release` for each deployable project.
+`scripts/verify.sh` runs what the CI build stage runs. Integration tests need Docker and run from a separate script and CI stage. When deployment consumes published output, CI also runs `dotnet publish -c Release` for each deployable project.
 
 ## Aspire AppHost and ServiceDefaults
 

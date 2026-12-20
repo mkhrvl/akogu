@@ -8,13 +8,13 @@ Prerendering runs a page's initialization twice, once on the server render and a
 
 ## Placement
 
-Razor UI lives under `Components`, separate from backend slices: routable pages in `Components/Pages/<Area>`, organized by the subject they operate on rather than URL nesting; non-routable UI and Blazor-only support types in `Components/<Area>`; only UI proven across areas in `Components/Shared`. Components depend on `Features`, authorization, and domain vocabulary; backend code never depends on `Components`, and architecture tests enforce that direction.
+Razor UI lives under `Components`, separate from backend slices: routable pages in `Components/Pages/<Area>`, organized by the subject they operate on rather than URL nesting; non-routable UI and Blazor-only support types in `Components/<Area>`; only UI proven across areas in `Components/Shared`. Components depend on `Features`, authorization, and domain vocabulary.
 
 Components call Query and Command handlers directly through dependency injection ([architecture](architecture.md#transport-independent-operations)). An Interactive Server UI never calls its own application's HTTP endpoints. Use `Edit` in UI names (`FooEditorDialog`) while the handler keeps its operation verb (`UpdateFooCommand`).
 
 ## Component files
 
-Keep a purely presentational component in one `.razor` file when its `@code` block holds only parameters and side-effect-free display members. Move code to a matching `.razor.cs` partial class when the component uses injected services, lifecycle overrides, mutable state, event handlers, asynchronous work, navigation, or handler calls. Components are framework-activated, the exception to constructor injection ([C#](csharp.md#constructors-and-dependencies)): declare dependencies as `[Inject] private IFoo Foo { get; set; } = null!;` in the partial class rather than `@inject`. Directives (`@page`, `@attribute`, `@implements`, `@typeparam`) stay in `.razor`.
+Keep a purely presentational component in one `.razor` file when its `@code` block holds only parameters and side-effect-free display members. Move code to a matching `.razor.cs` partial class when the component uses injected services, lifecycle overrides, mutable state, event handlers, asynchronous work, navigation, or handler calls. Components are framework-activated, the exception to constructor injection ([C#](csharp.md#constructors-and-dependencies)): declare dependencies as `[Inject] private IFoo Foo { get; set; } = null!;` in the partial class. Directives (`@page`, `@attribute`, `@implements`, `@typeparam`) stay in `.razor`.
 
 The `.razor` file owns rendered structure: control flow (`@if`, `@foreach`, `@switch`), bindings, and concise expressions. Move state preparation in `@{ }` blocks and multi-statement event lambdas into methods.
 
@@ -22,7 +22,7 @@ Razor passes an unprefixed value to a `string` parameter as literal text: `Reaso
 
 ## Lifetime and data access
 
-A circuit's DI scope lasts as long as the user's connection, so a scoped service injected into components is shared by every event the circuit handles, and their asynchronous continuations interleave. Never inject a `DbContext` into a component or hold one across events; handlers use `IDbContextFactory<T>` and create one context per operation ([persistence](persistence.md#access)).
+A circuit's DI scope lasts as long as the user's connection, so a scoped service injected into components is shared by every event the circuit handles, and their asynchronous continuations interleave. Handlers use `IDbContextFactory<T>` and create one context per operation ([persistence](persistence.md#access)).
 
 `HttpContext` and `IHttpContextAccessor` are valid only during static server rendering. Interactive components read the user through `AuthenticationStateProvider`.
 

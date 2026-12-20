@@ -2,7 +2,7 @@
 
 ## Access
 
-EF Core's `DbContext` already provides repository and unit-of-work behavior. Features use it directly for straightforward work; a generic or per-entity repository adds nothing. Introduce a repository only for meaningful semantics: aggregate loading, claim-and-lease, compare-and-swap, provider locking, or reusable atomic operations. Extract a query service when a read is complex, reused, or independently meaningful. Keep `IQueryable<T>` inside the component that composes and executes it.
+EF Core's `DbContext` already provides repository and unit-of-work behavior. Features use it directly for straightforward work; a generic or per-entity repository adds nothing. Introduce a repository only for meaningful semantics: aggregate loading, claim-and-lease, compare-and-swap, provider locking, or reusable atomic operations. Extract a query service when a read is complex, reused, or independently meaningful.
 
 Request-scoped endpoints inject the context and treat the request as the unit of work. Use `IDbContextFactory<T>` for work that needs independently owned contexts: Blazor components, hosted services, parallel queries, and execution-strategy retries. Register one pooled factory for those rather than a second independent context registration: with Aspire, call `AddPooledDbContextFactory<T>()` yourself, register the scoped context from that factory (`services.AddScoped(sp => sp.GetRequiredService<IDbContextFactory<T>>().CreateDbContext())`), and add Aspire's health checks, retries, and telemetry with `builder.EnrichSqlServerDbContext<T>()` (or the provider's `Enrich*` equivalent) instead of `AddSqlServerDbContext<T>()`.
 
@@ -28,7 +28,7 @@ Add optimistic concurrency where concurrent updates could lose meaningful data, 
 
 ## Mapping
 
-Map each entity in a dedicated `IEntityTypeConfiguration<T>` beside its `DbContext`, and keep `OnModelCreating` to applying configurations and cross-cutting conventions. Use the Fluent API rather than persistence attributes on domain types. Map single-value domain types with value converters. Give every `decimal` column explicit precision and scale. Choose one table and column naming convention for the whole database and apply it globally.
+Map each entity in a dedicated `IEntityTypeConfiguration<T>` beside its `DbContext`, and keep `OnModelCreating` to applying configurations and cross-cutting conventions. Map single-value domain types with value converters. Choose one table and column naming convention for the whole database and apply it globally.
 
 ## Migrations
 

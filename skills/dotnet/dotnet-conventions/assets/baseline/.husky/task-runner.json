@@ -1,0 +1,24 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "csharpier-format",
+      "group": "pre-commit",
+      "command": "dotnet",
+      "args": ["csharpier", "format", "${staged}"],
+      "include": ["**/*.cs"]
+    },
+    {
+      "name": "migrations",
+      "group": "pre-push",
+      "command": "sh",
+      "args": ["scripts/check-migrations.sh"]
+    },
+    {
+      "name": "verify",
+      "group": "pre-push",
+      "command": "sh",
+      "args": ["scripts/verify.sh"]
+    }
+  ]
+}

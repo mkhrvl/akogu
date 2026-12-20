@@ -20,7 +20,7 @@ Extract a transport-independent operation only when a second production caller n
 
 ## Transport-independent operations
 
-Names follow the transport. HTTP contracts are `*Request` and `*Response`; transport-independent contracts are `*Command` or `*Query`, `*CommandHandler` or `*QueryHandler`, `*CommandValidator`, and `*Result`: `CreateFooCommand`, `CreateFooCommandHandler`, `CreateFooCommandValidator`, `CreateFooResult`. A handler never receives a `*Request` or returns a `*Response`; the endpoint maps between them. Commands, Queries, and Results carry no HTTP statuses, headers, ProblemDetails, or public API types.
+Names follow the transport. HTTP contracts are `*Request` and `*Response`; transport-independent contracts are `*Command` or `*Query`, `*CommandHandler` or `*QueryHandler`, `*CommandValidator`, and `*Result`: `CreateFooCommand`, `CreateFooCommandHandler`, `CreateFooCommandValidator`, `CreateFooResult`. The endpoint maps between the two, so Commands, Queries, and Results carry no HTTP statuses, headers, or ProblemDetails.
 
 A handler is a concrete `internal sealed` class with one method, `HandleAsync(TCommand command, CancellationToken cancellationToken)`, injected directly into its callers. Give it an interface only for the reasons in [application](application.md#composition-and-dependency-injection), never a generic `ICommandHandler<T>`. An input-free handler accepts only `CancellationToken`; do not create empty marker Commands or Queries.
 
@@ -84,8 +84,8 @@ Shape a port around the capability its callers need, not around the adapter clas
 
 `Features` do not depend on `Infrastructure`; `Infrastructure` depends on `Features` to implement their ports and owns their registration. `Domain` depends on nothing application-specific.
 
-The EF Core `DbContext` is the one named exception: it lives with its configurations and migrations in `Infrastructure/Data` or a top-level `Data` root, and features use it directly as their persistence interface. Provider-specific APIs, raw SQL, direct connections, and provider exception interpretation stay in `Infrastructure` behind a port. Enforce these rules, including the `DbContext` exception, with architecture tests.
+The EF Core `DbContext` is the one named exception: it lives with its configurations and migrations in `Infrastructure/Data` or a top-level `Data` root, and features use it directly as their persistence interface. Provider-specific APIs, raw SQL, direct connections, and provider exception interpretation stay in `Infrastructure` behind a port.
 
 ## Modular solutions
 
-A modular solution splits the application into module projects, each owning one external system or business boundary, composed by a host. The module supplies the area, so slices sit directly at `Features/<Operation>` inside each module. Each module owns its `DbContext` in its own `Data` root, with migrations kept per module as in [persistence](persistence.md#migrations), and features use only their own module's context. Architecture tests enforce the dependency rules per module, using the module's `Data` namespace as the persistence boundary. With FastEndpoints, compose modules explicitly as in [FastEndpoints](fastendpoints.md#configuration).
+A modular solution splits the application into module projects, each owning one external system or business boundary, composed by a host. The module supplies the area, so slices sit directly at `Features/<Operation>` inside each module. Each module owns its `DbContext` in its own `Data` root, with migrations kept per module as in [persistence](persistence.md#migrations), and features use only their own module's context. List every module assembly in the architecture tests' `ApplicationCode.Assemblies`. With FastEndpoints, compose modules explicitly as in [FastEndpoints](fastendpoints.md#configuration).

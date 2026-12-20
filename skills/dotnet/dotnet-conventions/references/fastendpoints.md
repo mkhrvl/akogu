@@ -1,22 +1,12 @@
 # FastEndpoints conventions
 
-FastEndpoints base classes offer convenience members that bypass conventions elsewhere in this skill. Use the framework for routing, binding, validation, and response sending, and keep the rest of the code on the shared conventions.
+Use the framework for routing, binding, validation, and response sending, and keep the rest of the code on the shared conventions. The [enforcement baseline](project-setup.md#enforcement-baseline) bans the base-class members that bypass them, such as `Logger`, `Resolve<T>()`, and `Config`.
 
 ## Endpoint members
 
-| FastEndpoints member | Use instead |
-| --- | --- |
-| `Logger` property | A constructor-injected `ILogger<TEndpoint>` in `_logger` ([application](application.md#logging)) |
-| `Resolve<T>()`, `TryResolve<T>()`, `CreateScope()` | Constructor injection; service location stays out of endpoints |
-| Property injection | Constructor injection with `private readonly` fields ([C#](csharp.md#constructors-and-dependencies)) |
-| `Config` (`IConfiguration`) | A validated options class injected as `IOptions<T>` ([application](application.md#configuration-and-options)) |
-| `Env` (`IWebHostEnvironment`) | An options value describing the behavior; environment checks belong in composition |
-| `ThrowError`, `AddError` + `ThrowIfAnyErrors` for business, not-found, or conflict outcomes | Return a result from domain or handler code and send the shared `ToProblem(HttpContext)` mapping ([error results](#error-results)); a request field's failure found in the handler takes the [validation flow](#handler-side-field-failures) instead |
-| Command bus (`ICommand`, `ExecuteAsync`) and event bus (`IEvent`, `PublishAsync`) | Direct handler injection, unless the evidence bar in [architecture](architecture.md#transport-independent-operations) is met |
-| Endpoint mappers (`Endpoint<TRequest, TResponse, TMapper>`) | Explicit private mapping methods in the endpoint or a focused mapper in the slice |
-| `UseDefaultExceptionHandler()` | The shared `IExceptionHandler` that emits the common error format ([HTTP](http.md#error-responses)) |
+`ThrowError` and `AddError` with `ThrowIfAnyErrors` report only a request field's failure found in the handler ([validation flow](#handler-side-field-failures)). For a business, not-found, or conflict outcome, return a result from domain or handler code and send it through the shared `ToProblem(HttpContext)` mapping ([error results](#error-results)).
 
-Pass the `HandleAsync` cancellation token to every cancellable call. Send responses through `Send.*`, and expected-error results through `await Send.ResultAsync(errors.ToProblem(HttpContext))`.
+Send responses through `Send.*`, and expected-error results through `await Send.ResultAsync(errors.ToProblem(HttpContext))`.
 
 A slice in `Features/Foos/CreateFoo/`, one file per type:
 
@@ -79,7 +69,7 @@ internal sealed class CreateFooEndpoint : Endpoint<CreateFooRequest, CreateFooRe
 
 ## Validators
 
-`Validator<TRequest>` instances are singletons: inject only singleton-safe dependencies, keep them to transport rules, and never `Resolve<T>()` scoped services. Give every rule a stable code with `WithErrorCode`. Request validation failures use the framework's own error flow: it short-circuits before `HandleAsync` with the [validation status](http.md#error-responses), in the shared error format. Field failures the endpoint finds itself take the same flow.
+`Validator<TRequest>` instances are singletons: inject only singleton-safe dependencies and keep them to transport rules. Give every rule a stable code with `WithErrorCode`. Request validation failures use the framework's own error flow: it short-circuits before `HandleAsync` with the [validation status](http.md#error-responses), in the shared error format. Field failures the endpoint finds itself take the same flow.
 
 ## Handler-side field failures
 
