@@ -152,4 +152,4 @@ Its `Program.cs` registers the context through the Aspire client integration (fo
 
 ## Repository guidance
 
-Create `AGENTS.md` with a pointer to this skill for C# work, copy the skill into `.agents/skills/` so every agent working in the repository has it, and record only project-specific decisions in `docs/guides/` and ADRs. List each deliberate deviation from this skill in the guide `AGENTS.md` points to, citing its ADR, so agents treat it as settled.
+Create `AGENTS.md` with a pointer to this skill for C# work, copy the skill into `.agents/skills/` so every agent working in the repository has it, exclude that folder in `.csharpierignore` so the copy stays identical to its source, and record only project-specific decisions in `docs/guides/` and ADRs. List each deliberate deviation from this skill in the guide `AGENTS.md` points to, citing its ADR, so agents treat it as settled.
