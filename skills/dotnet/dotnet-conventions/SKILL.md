@@ -18,8 +18,8 @@ The standard for new .NET projects and the yardstick for improving existing ones
 
 Rules a tool can check live in the enforcement baseline (`assets/baseline/`: analyzer settings, banned APIs, architecture tests, Git hooks), not in the references. Each check's message says what to do instead.
 
-- A repository with the baseline has `BannedSymbols.txt` at its root and an architecture test project. Build, run those tests after a change, and fix the code a check reports. Suppress or exempt only a deliberate deviation, with the reason or ADR beside it.
-- A repository without it: run `scripts/list-enforced-rules.sh` from this skill's directory, apply the listed rules to the code you write, and offer to install the baseline ([project setup](references/project-setup.md#enforcement-baseline)).
+- A repository with the baseline has an `ApplicationCode.cs` in its architecture test project. Build, run those tests after a change, and fix the code a check reports. Suppress or exempt only a deliberate deviation, with the reason or ADR beside it.
+- A repository without it, including one with its own checks: run `scripts/list-enforced-rules.sh` from this skill's directory, apply the listed rules to the code you write, and offer to install the baseline ([project setup](references/project-setup.md#enforcement-baseline)).
 
 ## References
 
