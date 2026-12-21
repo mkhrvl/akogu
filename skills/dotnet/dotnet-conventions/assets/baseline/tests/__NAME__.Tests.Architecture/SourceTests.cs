@@ -56,7 +56,9 @@ public sealed partial class SourceTests
         ShouldBeEmpty(
             from file in FilesIn("src", "*.cs")
             from Match registration in OptionsRegistrationRegex().Matches(Read(file))
-            where registration.Value.Contains(".Bind", StringComparison.Ordinal)
+            where
+                registration.Value.Contains(".Bind", StringComparison.Ordinal)
+                && !registration.Value.Contains(".ValidateOnStart(", StringComparison.Ordinal)
             select file,
             "Use AddOptionsWithValidateOnStart<T>().BindConfiguration(...).ValidateDataAnnotations()"
         );

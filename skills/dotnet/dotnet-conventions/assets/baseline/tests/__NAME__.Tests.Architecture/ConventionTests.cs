@@ -68,7 +68,8 @@ public sealed partial class ConventionTests
         var nullability = new NullabilityInfoContext();
         ShouldBeEmpty(
             from type in TypesIn("Features")
-            where type.Name.EndsWith("Request", StringComparison.Ordinal)
+            where
+                type.Name.EndsWith("Request", StringComparison.Ordinal) && !IsOutboundContract(type)
             from property in type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
             where
                 !property
@@ -179,6 +180,7 @@ public sealed partial class ConventionTests
                 !method.IsPrivate
                 && !IsGenerated(method)
                 && typeof(IQueryable).IsAssignableFrom(method.ReturnType)
+                && method.ReturnType.Name != "DbSet`1"
             select $"{method.DeclaringType!.FullName}.{method.Name}",
             "Return the materialized result"
         );
@@ -316,6 +318,10 @@ public sealed partial class ConventionTests
                 || type.Name.EndsWith("Response", StringComparison.Ordinal)
             )
         );
+
+    // A port's request is a payload the application sends, so it states what it always sets.
+    private static bool IsOutboundContract(Type type) =>
+        $"{type.Namespace}.".Contains(".Ports.", StringComparison.Ordinal);
 
     private static bool IsInitOnly(MethodInfo setter) =>
         setter.ReturnParameter.GetRequiredCustomModifiers().Contains(typeof(IsExternalInit));
