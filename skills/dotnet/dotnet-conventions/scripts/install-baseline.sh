@@ -16,9 +16,11 @@ name="$2"
 app="${3:-$name.Web}"
 baseline="$(cd "$(dirname "${BASH_SOURCE[0]}")/../assets/baseline" && pwd)"
 
-(cd "$baseline" && find . -type f | sort) | while IFS= read -r file; do
+(cd "$baseline" && find . -type d \( -name bin -o -name obj \) -prune -o -type f -print | sort) | while IFS= read -r file; do
   file="${file#./}"
   target="$repository/${file//__NAME__/$name}"
+  # The suffix keeps editors from restoring and building the project inside the skill.
+  target="${target%.template}"
   if [[ -e "$target" ]]; then
     echo "kept     ${target#"$repository"/}  (merge from $baseline/$file)"
     continue
