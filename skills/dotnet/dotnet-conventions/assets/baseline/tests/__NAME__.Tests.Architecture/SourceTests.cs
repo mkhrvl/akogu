@@ -88,10 +88,38 @@ public sealed partial class SourceTests
             where
                 types is [var type]
                 && !type.Modifiers.Any(token => token.IsKind(SyntaxKind.PartialKeyword))
-                && Path.GetFileNameWithoutExtension(file) != type.Identifier.ValueText
+                && !MatchesFileName(file, type)
             select file,
             "Name the file after its top-level type"
         );
+
+    private static bool MatchesFileName(string file, BaseTypeDeclarationSyntax type)
+    {
+        var name = type.Identifier.ValueText;
+        var stem = Path.GetFileNameWithoutExtension(file);
+        if (stem == name)
+            return true;
+
+        // EF Core prefixes migration files with a timestamp, including hand-written migrations.
+        if (
+            type is not ClassDeclarationSyntax
+            || MigrationTimestampRegex().Replace(stem, "") != name
+        )
+            return false;
+
+        var namespaces = type.Ancestors()
+            .OfType<BaseNamespaceDeclarationSyntax>()
+            .Reverse()
+            .SelectMany(ns =>
+                ns.Name.DescendantTokens().Where(token => token.IsKind(SyntaxKind.IdentifierToken))
+            )
+            .Select(token => token.ValueText);
+        var fullName = string.Join(".", namespaces.Append(name));
+        return Types.Any(candidate =>
+            candidate.FullName == fullName
+            && candidate.BaseType?.FullName == "Microsoft.EntityFrameworkCore.Migrations.Migration"
+        );
+    }
 
     [Fact]
     public void Members_follow_declaration_order() =>
@@ -202,6 +230,9 @@ public sealed partial class SourceTests
                 .Where(file => !BuildOutputRegex().IsMatch(file))
             : [];
     }
+
+    [GeneratedRegex(@"^[0-9]{14}_")]
+    private static partial Regex MigrationTimestampRegex();
 
     [GeneratedRegex(@"^@inject\b", RegexOptions.Multiline)]
     private static partial Regex InjectDirectiveRegex();
