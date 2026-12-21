@@ -1,8 +1,3 @@
-P:System.DateTime.Now;Inject TimeProvider, and domain types receive the instant as a parameter
-P:System.DateTime.UtcNow;Inject TimeProvider, and domain types receive the instant as a parameter
-P:System.DateTime.Today;Inject TimeProvider, and domain types receive the instant as a parameter
-P:System.DateTimeOffset.Now;Inject TimeProvider, and domain types receive the instant as a parameter
-P:System.DateTimeOffset.UtcNow;Inject TimeProvider, and domain types receive the instant as a parameter
 M:System.Threading.Tasks.Task.Run(System.Action);Await I/O directly, or suppress with the reason only for bounded CPU parallelism
 M:System.Threading.Tasks.Task.Run(System.Action,System.Threading.CancellationToken);Await I/O directly, or suppress with the reason only for bounded CPU parallelism
 M:System.Threading.Tasks.Task.Run(System.Func{System.Threading.Tasks.Task});Await I/O directly, or suppress with the reason only for bounded CPU parallelism

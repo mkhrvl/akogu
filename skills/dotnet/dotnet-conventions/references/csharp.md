@@ -1,7 +1,5 @@
 # C# conventions
 
-Formatting and mechanically enforceable rules belong to CSharpier and the [enforcement baseline](project-setup.md); these rules cover what needs judgement.
-
 ## Types and visibility
 
 Declare classes and record classes `internal sealed` by default; other type kinds (interfaces, enums, structs, static classes) default to `internal`. Make a type `public` only when another assembly consumes it or a framework requires it, and leave a class unsealed only when it is designed for inheritance. For [Wolverine](wolverine.md), account for the separate assembly that calls the handler. Test projects reach internal types through `<InternalsVisibleTo Include="<Name>.Tests.Unit" />` and equivalent entries in the production project.
@@ -14,18 +12,6 @@ Use traditional constructors for any type that receives dependencies: handlers, 
 
 Primary constructors fit records and pure pass-through types whose parameters only flow to a base constructor or initializers, such as `class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)`.
 
-```csharp
-internal sealed class FooService
-{
-    private readonly IFooClient _fooClient;
-
-    public FooService(IFooClient fooClient) => _fooClient = fooClient;
-
-    public Task SendAsync(CancellationToken cancellationToken) =>
-        _fooClient.SendAsync(cancellationToken);
-}
-```
-
 Validate arguments of public reusable types, uncontrolled callers, and external values. Non-nullable dependencies supplied only by the DI container need no null guards.
 
 ## Records and initialization
@@ -33,16 +19,6 @@ Validate arguments of public reusable types, uncontrolled callers, and external 
 Use records for immutable Commands, Queries, Results, and value-like contracts. Choose positional or nominal form by readability at both declaration and construction sites: positional for trivial contracts where each argument stays obvious; nominal with named initialization for many members, repeated primitives, optional values, or evolving fields.
 
 Use `required` for mandatory object-initialized properties, nullable properties for optional values, and initializers for intentional defaults. `required` enforces initialization, nullability says whether `null` is valid, and validation decides structural or business validity; keep the three distinct rather than adding placeholder defaults to quiet nullable analysis. Keep collections non-nullable and initialized to `[]` when omission means no items; make one nullable only when omitted and empty differ.
-
-```csharp
-internal sealed record CreateFooCommand
-{
-    public required string Code { get; init; }
-    public required string Name { get; init; }
-    public string? Description { get; init; }
-    public IReadOnlyList<string> Tags { get; init; } = [];
-}
-```
 
 For inbound JSON, let [request validation](http.md) handle omissions. System.Text.Json rejects a missing `required` property before validation runs.
 
@@ -52,7 +28,7 @@ Use `var` when construction or a simple transformation makes the type apparent; 
 
 ## Member order and helpers
 
-Within a type order constants and fields; properties, indexers, and events; constructors; methods; then nested types. Put public and protected methods before private helpers, keep related methods together, and order private helpers by their first public caller. Group helpers by responsibility when a type has several substantial workflows. Static or instance scope does not override the order; positional records are exempt.
+Group related methods. Order private helpers by first caller, or by responsibility across substantial workflows.
 
 Use a local function only when it is small, algorithmic, used by one method, and clearer beside its caller: parsing, traversal, formatting, or calculation details. Use a private method for I/O, mapping, validation, persistence, communication, domain behavior, substantial branching, or behavior that may grow independently. Endpoints, handlers, and workers default to private methods.
 

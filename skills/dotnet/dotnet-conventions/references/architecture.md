@@ -32,7 +32,7 @@ Return types:
 - `ErrorOr<Success>` for a write with nothing to return.
 - `ErrorOr<FooDetails>` for a query that can fail, such as not found; a plain value when it cannot.
 
-The handler validates its own input, because with no pipeline nothing else guarantees every caller does. It injects `IValidator<TCommand>`, validates before any other work, and returns failures as `Error.Validation` entries carrying the rule's stable code and the property name (see [error codes](domain.md)). The endpoint's request validator checks only HTTP request shape; omit it when the request maps one-to-one onto the Command, so the same rules do not run twice.
+The handler validates its own input, because with no pipeline nothing else guarantees every caller does. It injects `IValidator<TCommand>`, validates before any other work, and returns failures as `Error.Validation` entries carrying the rule's stable code and the property name (see [error codes](errors.md)). The endpoint's request validator checks only HTTP request shape; omit it when the request maps one-to-one onto the Command, so the same rules do not run twice.
 
 ```csharp
 internal sealed class CreateFooCommandHandler

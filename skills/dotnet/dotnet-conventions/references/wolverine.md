@@ -24,7 +24,7 @@ Around an external call:
 
 1. Commit the exact request, a stable operation key, and a time-limited claim with a unique attempt ID. Schedule a durable recovery check in the same transaction so a crash before the call cannot strand the claim.
 2. Make the call with no database transaction open.
-3. Record the outcome only if the attempt still owns the claim. The adapter classifies its own results as succeeded, transient, configuration, or permanent ([HTTP](http.md)), so the handler has one path per outcome and never infers a retry from an error code.
+3. Record the outcome only if the attempt still owns the claim. The adapter classifies its own results as succeeded, transient, configuration, or permanent ([HTTP](http-clients.md)), so the handler has one path per outcome and never infers a retry from an error code.
 
 On recovery, leave an active claim alone. For an expired claim or a lost response, reconcile with the downstream system before retrying. Replay the saved request with the same operation key only when the downstream guarantees idempotency or reconciliation proves the operation did not take effect and cannot still complete. Otherwise record an indeterminate outcome for operator review. Test a crash both before sending and after remote success but before recording it.
 

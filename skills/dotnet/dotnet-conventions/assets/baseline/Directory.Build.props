@@ -11,9 +11,13 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
-  <!-- Test projects are exempt: xUnit's generated entry point blocks on a task. -->
-  <ItemGroup Condition="!$(MSBuildProjectName.Contains('.Tests.'))">
+  <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
-    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols*.txt" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols*.txt"
+                     Exclude="$(MSBuildThisFileDirectory)BannedSymbols.Tests.txt"
+                     Condition="!$(MSBuildProjectName.Contains('.Tests.'))" />
+    <!-- xUnit's entry point blocks on a task. Apply only the test data rules here. -->
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.Clock.txt;$(MSBuildThisFileDirectory)BannedSymbols.Tests.txt"
+                     Condition="$(MSBuildProjectName.Contains('.Tests.'))" />
   </ItemGroup>
 </Project>

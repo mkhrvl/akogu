@@ -83,3 +83,13 @@ namespace Sample.Web.Domain
         public TimeProvider? Clock { get; set; }
     }
 }
+
+namespace Sample.Web.Features.Orders
+{
+    internal sealed class MisplacedHelper
+    {
+        private static int Read() => 1;
+
+        public static int Calculate() => Read();
+    }
+}

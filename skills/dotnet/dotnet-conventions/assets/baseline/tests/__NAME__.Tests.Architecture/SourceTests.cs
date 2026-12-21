@@ -94,6 +94,57 @@ public sealed partial class SourceTests
         );
 
     [Fact]
+    public void Members_follow_declaration_order() =>
+        ShouldBeEmpty(
+            from file in SourceFiles("src")
+            from type in Parse(file).DescendantNodes().OfType<TypeDeclarationSyntax>()
+            where type is not RecordDeclarationSyntax { ParameterList: not null }
+            where HasMisplacedMember(type)
+            select $"{file}: {type.Identifier.ValueText}",
+            "Order fields, properties/indexers/events, constructors, methods, then nested types. Put public/protected methods before private helpers. Preserve initializer dependencies. Positional records are exempt."
+        );
+
+    private static bool HasMisplacedMember(TypeDeclarationSyntax type)
+    {
+        var previous = 0;
+        var sawPrivateMethod = false;
+        foreach (var member in type.Members)
+        {
+            var group = member switch
+            {
+                FieldDeclarationSyntax => 1,
+                BasePropertyDeclarationSyntax or EventFieldDeclarationSyntax => 2,
+                ConstructorDeclarationSyntax => 3,
+                BaseMethodDeclarationSyntax => 4,
+                BaseTypeDeclarationSyntax or DelegateDeclarationSyntax => 5,
+                _ => previous,
+            };
+            if (group < previous)
+                return true;
+
+            previous = group;
+            if (member is not MethodDeclarationSyntax method)
+                continue;
+
+            var modifiers = method.Modifiers;
+            if (
+                sawPrivateMethod
+                && (
+                    modifiers.Any(SyntaxKind.PublicKeyword)
+                    || modifiers.Any(SyntaxKind.ProtectedKeyword)
+                )
+            )
+                return true;
+
+            sawPrivateMethod |=
+                modifiers.Any(SyntaxKind.PrivateKeyword)
+                && !modifiers.Any(SyntaxKind.ProtectedKeyword);
+        }
+
+        return false;
+    }
+
+    [Fact]
     public void Fact_and_Theory_classes_end_with_Tests() =>
         ShouldBeEmpty(
             from file in SourceFiles("tests")

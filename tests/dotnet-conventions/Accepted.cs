@@ -45,3 +45,13 @@ namespace Sample.Web.Features.Orders.Ports
         void Send(SendOrderRequest request);
     }
 }
+
+namespace Sample.Web.Features.Orders
+{
+    internal sealed record Summary(int Count)
+    {
+        internal bool HasItems() => Count > 0;
+
+        internal int Total => Count;
+    }
+}

@@ -10,7 +10,8 @@ global.json
 Directory.Build.props
 Directory.Packages.props
 .editorconfig
-BannedSymbols.txt                    # calls the build rejects
+BannedSymbols*.txt                  # production bans, Clock also applies to tests
+BannedSymbols.Tests.txt               # test-only bans
 .csharpierignore
 .config/dotnet-tools.json
 .husky/                              # pre-commit formatting, pre-push verification
@@ -60,7 +61,7 @@ The script copies `assets/baseline/` without overwriting: merge each file it rep
 3. Set the target framework and package versions to the current releases, and the shared branch in `scripts/check-migrations.sh` when it is not `origin/main`.
 4. Run `scripts/verify.sh` until it passes. In an existing repository, agree with the user which findings to fix and which to exempt first: set an unwanted analyzer rule to `none`, and pass a test exemption to `ShouldBeEmpty` with its reason.
 
-Put bans that only this repository needs in `BannedSymbols.<Repo>.txt`; the build reads every `BannedSymbols*.txt`, so `BannedSymbols.txt` stays replaceable from the skill. When a new convention can be checked, add the check instead of a line of guidance.
+Put bans that only this repository needs in `BannedSymbols.<Repo>.txt`; production projects read every `BannedSymbols*.txt` except `BannedSymbols.Tests.txt`, so `BannedSymbols.txt` stays replaceable from the skill. When a new convention can be checked, add the check instead of a line of guidance.
 
 ## Analyzers and licenses
 

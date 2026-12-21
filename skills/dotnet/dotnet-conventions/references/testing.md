@@ -55,7 +55,7 @@ Separate the arrange, act, and assert phases with blank lines rather than phase 
 
 Prefer real deterministic collaborators and small behavior-focused fakes. Use a mock to verify a meaningful external interaction, such as the request sent to a client or a published message; otherwise assert observable state. Create mutable doubles fresh per test.
 
-Builders create valid objects by default and each test overrides only scenario-relevant values; make invalid inputs deliberate and visibly named. Use fixed deterministic values. Generate identifiers only for required uniqueness, and derive them from the test case or a central generator rather than `Guid.NewGuid()` or the current time.
+Builders create valid objects by default and each test overrides only scenario-relevant values; make invalid inputs deliberate and visibly named. Use fixed values unless uniqueness matters.
 
 ## Asynchronous and database tests
 

@@ -1,0 +1,5 @@
+P:System.DateTime.Now;Inject TimeProvider, and domain types receive the instant as a parameter
+P:System.DateTime.UtcNow;Inject TimeProvider, and domain types receive the instant as a parameter
+P:System.DateTime.Today;Inject TimeProvider, and domain types receive the instant as a parameter
+P:System.DateTimeOffset.Now;Inject TimeProvider, and domain types receive the instant as a parameter
+P:System.DateTimeOffset.UtcNow;Inject TimeProvider, and domain types receive the instant as a parameter

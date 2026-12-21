@@ -1,43 +1,38 @@
 ---
 name: dotnet-conventions
-description: C# and .NET engineering conventions. Use when writing, reviewing, or refactoring C# code, or creating a new .NET project or solution.
+description: Use for C# changes and reviews, or .NET project and solution setup.
 ---
 
 # .NET conventions
 
-The standard for new .NET projects and the yardstick for improving existing ones.
+Follow repository guidance, ADRs and established patterns first. Keep local equivalents. Report undocumented gaps as suggestions scoped to the change.
 
-## Precedence
+## Checks
 
-- A repository's own guides and ADRs override this skill. Read the guidance its `AGENTS.md` points to first; a deviation listed there is settled, not a gap.
-- Named libraries and providers are defaults for new projects. An established equivalent in an existing repository is not a gap.
-- In an existing repository, established code wins over this skill for the change at hand. Where the repository falls short of a convention here, finish the task in the local style and report the gap as a suggested improvement rather than rewriting unrelated code.
-- `Prefer` is the normal default; a justified alternative may fit better. `Avoid` marks a usually harmful choice. `Do not` is a correctness, security, interoperability, or architectural guardrail. `Must` is required to satisfy a contract.
+- With the baseline (`ApplicationCode.cs` in architecture tests), build and run those tests after edits. Fix diagnostics. Document deliberate exemptions beside the check.
+- Otherwise run local checks. For uncovered conventions, consult this skill’s `scripts/list-enforced-rules.sh --summary` (`--tests` for test-only work, `--all` for remedies). Offer the [baseline](references/project-setup.md) for existing projects and install it for new solutions.
 
-## Enforced rules
+## Decisions
 
-The enforcement baseline (`assets/baseline/`) owns mechanically checkable rules. Read the diagnostic for the remedy and the references for decisions the checks cannot make.
+Read only the references matching decisions in scope, before editing or reviewing.
 
-- A repository with the baseline has an `ApplicationCode.cs` in its architecture test project. Build, run those tests after a change, and fix the code a check reports. Suppress or exempt only a deliberate deviation, with the reason or ADR beside it.
-- A repository without it, including one with its own checks: run `scripts/list-enforced-rules.sh` from this skill's directory, apply the listed rules to the code you write, and offer to install the baseline (see “Enforcement baseline” in [project setup](references/project-setup.md)).
-
-## References
-
-Read every reference whose trigger matches the work before writing code; a change touching several areas reads several.
-
-| Trigger | Read |
+| Decision | Reference |
 | --- | --- |
-| Designing types, constructors, members, comments, async work, or cancellation | [C#](references/csharp.md) |
-| Placing code in features, laying out slice files, or adding endpoints, commands, queries, handlers, validators, or ports | [Architecture](references/architecture.md) |
-| Adding logs, metrics, options, configuration, dependency injection, or abstractions | [Application](references/application.md) |
-| Modeling expected failures, validation, entities, value objects, identifiers, enums, time, or money | [Domain](references/domain.md) |
-| Changing EF Core models, queries, transactions, or migrations | [Persistence](references/persistence.md) |
-| Writing Dapper queries, stored procedure calls, or other raw SQL | [Dapper](references/dapper.md) |
-| Adding Wolverine messages, handlers, queues, outbox publishing, or error policies | [Wolverine](references/wolverine.md) |
-| Writing or changing Blazor components, pages, forms, or render modes | [Blazor](references/blazor.md) |
-| Adding inbound endpoints, shaping error responses, hardening for production, or calling external HTTP systems | [HTTP](references/http.md) |
-| Writing or changing FastEndpoints endpoints, validators, or configuration | [FastEndpoints](references/fastendpoints.md) |
-| Writing, naming, or structuring .NET tests | [Testing](references/testing.md) |
-| Creating a solution or project, or changing build, analyzer, tool, or local-orchestration setup | [Project setup](references/project-setup.md) |
+| Types, members, comments, async, cancellation, workers | [C#](references/csharp.md) |
+| Slices, endpoints vs handlers, commands, queries, ports, modules | [Architecture](references/architecture.md) |
+| Logging, metrics, options, DI, abstractions | [Application](references/application.md) |
+| Expected failures, validation, error codes | [Errors](references/errors.md) |
+| Entities, value objects, identifiers, enums, time, money | [Domain](references/domain.md) |
+| EF Core, transactions, migrations | [Persistence](references/persistence.md) |
+| Dapper, raw SQL, stored procedures | [Dapper](references/dapper.md) |
+| Wolverine handlers, messaging, outbox, retries | [Wolverine](references/wolverine.md) |
+| Blazor components, pages, forms, rendering | [Blazor](references/blazor.md) |
+| Inbound HTTP, production security, health probes | [HTTP](references/http.md) |
+| Error responses, status mapping, exception handling | [Problem Details](references/problem-details.md) |
+| External HTTP calls and resilience | [HTTP clients](references/http-clients.md) |
+| FastEndpoints endpoints and validators | [FastEndpoints](references/fastendpoints.md) |
+| FastEndpoints error mapping or startup | [Configuration](references/fastendpoints-setup.md) |
+| .NET test structure, naming, fixtures, execution | [Testing](references/testing.md) |
+| Projects, build, analyzers, tools, orchestration | [Project setup](references/project-setup.md) |
 
-Test design and scope selection beyond the .NET specifics belong to the `testing` skill.
+Use the `testing` skill for general test design and scope.
