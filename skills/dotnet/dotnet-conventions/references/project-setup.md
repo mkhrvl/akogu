@@ -86,7 +86,7 @@ The pre-commit hook formats staged C# files as a safety net; formatting still ha
 
 ## Aspire AppHost and ServiceDefaults
 
-Local development runs through an Aspire AppHost that owns the resource graph: the application, databases, caches, queues, and local stand-ins such as a mail catcher. Scaffold with `aspire new` or `aspire init` (see the `aspire-init` skill); run with `aspire start`, never `dotnet run` on the AppHost. Every service project calls `builder.AddServiceDefaults()` for health checks, OpenTelemetry, and service discovery. Remove the template's `AddStandardResilienceHandler()` from `ConfigureHttpClientDefaults` and configure resilience per client, and map health endpoints for deployment as described in [HTTP](http.md#production-boundary).
+Local development runs through an Aspire AppHost that owns the resource graph: the application, databases, caches, queues, and local stand-ins such as a mail catcher. Scaffold with `aspire new` or `aspire init` (see the `aspire-init` skill); run with `aspire start`, never `dotnet run` on the AppHost. Every service project calls `builder.AddServiceDefaults()` for health checks, OpenTelemetry, and service discovery. Remove the template's `AddStandardResilienceHandler()` from `ConfigureHttpClientDefaults` and configure resilience per client, and map health endpoints for deployment as described in [HTTP](http.md).
 
 Keep local-only settings in AppHost configuration and user secrets. The AppHost passes values to projects through resource references and environment variables rather than reading their `appsettings` files.
 

@@ -8,9 +8,9 @@
 - Testcontainers for relational and other provider-backed integration tests, with Respawn (Apache-2.0) to reset data between tests.
 - `WebApplicationFactory<TProgram>` for HTTP pipeline tests.
 - `FakeTimeProvider` (`Microsoft.Extensions.Time.Testing`) for time-dependent behavior; no hand-written fixed-time `TimeProvider` subclasses.
-- ArchUnitNET for architecture tests, installed with the [enforcement baseline](project-setup.md#enforcement-baseline).
+- ArchUnitNET for architecture tests, installed with the [enforcement baseline](project-setup.md).
 
-`global.json` selects the platform (see [project setup](project-setup.md#build-configuration)); each test project is an executable:
+`global.json` selects the platform (see [project setup](project-setup.md)); each test project is an executable:
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -47,7 +47,7 @@ Split tests into `*.Tests.Unit`, `*.Tests.Integration`, and `*.Tests.Architectur
 
 Mirror production feature paths inside each test project. Keep feature-specific builders and fixtures beside their tests; put reusable host factories, database setup, and stubs in a `TestSupport` folder.
 
-Name test classes after the type, feature, or endpoint under test with a `Tests` suffix. Name methods `Operation_outcome_when_condition`, keeping only the condition that distinguishes the behavior: `Create_returns_error_when_code_is_blank`, `Post_persists_foo_and_returns_created`.
+Name test classes after the type, feature, or endpoint under test. Name methods `Operation_outcome_when_condition`, keeping only the condition that distinguishes the behavior: `Create_returns_error_when_code_is_blank`, `Post_persists_foo_and_returns_created`.
 
 Separate the arrange, act, and assert phases with blank lines rather than phase comments. One primary act per focused test; several assertions on one outcome are fine. Assert expected errors by their catalog code, not their message.
 

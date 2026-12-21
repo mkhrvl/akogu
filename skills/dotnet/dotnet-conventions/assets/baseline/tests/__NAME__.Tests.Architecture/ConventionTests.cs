@@ -2,6 +2,8 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using ArchUnitNET.Domain.Dependencies;
+using Microsoft.AspNetCore.Mvc.ApplicationParts;
+using Microsoft.AspNetCore.Mvc.Controllers;
 using static __NAME__.Tests.Architecture.ApplicationCode;
 using Type = System.Type;
 
@@ -63,7 +65,7 @@ public sealed partial class ConventionTests
         );
 
     [Fact]
-    public void Request_properties_are_nullable_and_not_required()
+    public void Inbound_JSON_request_properties_are_nullable_and_not_required()
     {
         var nullability = new NullabilityInfoContext();
         ShouldBeEmpty(
@@ -84,7 +86,7 @@ public sealed partial class ConventionTests
                     || nullability.Create(property).ReadState != NullabilityState.Nullable
                 )
             select $"{type.FullName}.{property.Name}",
-            "The validator owns requiredness; mark a route or query value with its binding attribute, such as [RouteParam]"
+            "Put outbound contracts in the feature's Ports namespace. For inbound requests, use nullable JSON fields without required and mark route and query bindings explicitly."
         );
     }
 
@@ -147,7 +149,8 @@ public sealed partial class ConventionTests
         ShouldBeEmpty(
             from type in TypesIn("Domain")
             where
-                type.GetMethod("op_Implicit", BindingFlags.Public | BindingFlags.Static) is not null
+                type.GetMethods(BindingFlags.Public | BindingFlags.Static)
+                    .Any(method => method.Name == "op_Implicit")
                 || (
                     type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
                         is [{ Name: "Value" }]
@@ -172,7 +175,7 @@ public sealed partial class ConventionTests
         );
 
     [Fact]
-    public void Queryables_stay_inside_the_component_that_executes_them() =>
+    public void Only_query_composition_helpers_return_queryables() =>
         ShouldBeEmpty(
             from method in TypesIn("Domain", "Features", "Infrastructure")
                 .SelectMany(type => type.GetMethods(Declared))
@@ -181,8 +184,9 @@ public sealed partial class ConventionTests
                 && !IsGenerated(method)
                 && typeof(IQueryable).IsAssignableFrom(method.ReturnType)
                 && method.ReturnType.Name != "DbSet`1"
+                && !IsQueryCompositionHelper(method)
             select $"{method.DeclaringType!.FullName}.{method.Name}",
-            "Return the materialized result"
+            "Execute the query before returning from this component. For reusable composition, use a static method that accepts an IQueryable<T> and returns a queryable."
         );
 
     [Fact]
@@ -226,7 +230,14 @@ public sealed partial class ConventionTests
             .Where(type => !type.IsNested && !IsGenerated(type))
             .ToList();
         var exposed = new HashSet<Type>();
+        var controllers = new ControllerFeature();
+        new ControllerFeatureProvider().PopulateFeature([new AssemblyPart(assembly)], controllers);
         var pending = new Queue<Type>(publicTypes.Where(IsPublicByDesign));
+        foreach (var controller in controllers.Controllers)
+        {
+            pending.Enqueue(controller.AsType());
+        }
+
         while (pending.TryDequeue(out var type))
         {
             foreach (
@@ -275,6 +286,15 @@ public sealed partial class ConventionTests
             .. type.GetFields(publicMembers).Select(field => field.FieldType),
         ];
     }
+
+    private static bool IsQueryCompositionHelper(MethodInfo method) =>
+        method.IsStatic
+        && method
+            .GetParameters()
+            .Any(parameter =>
+                parameter.ParameterType.IsGenericType
+                && parameter.ParameterType.GetGenericTypeDefinition() == typeof(IQueryable<>)
+            );
 
     private static bool IsAwaitable(Type type) =>
         typeof(Task).IsAssignableFrom(type)

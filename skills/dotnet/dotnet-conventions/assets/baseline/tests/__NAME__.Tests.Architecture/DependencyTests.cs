@@ -7,11 +7,17 @@ namespace __NAME__.Tests.Architecture;
 public sealed partial class DependencyTests
 {
     [Fact]
-    public void The_application_uses_the_expected_namespaces() =>
-        Assert.True(
-            TypesIn("Features").Any(),
-            "No types under <assembly name>.Features, so these tests check nothing."
+    public void Each_application_or_module_has_a_Features_namespace()
+    {
+        Assert.NotEmpty(Assemblies);
+        var covered = TypesIn("Features").Select(type => type.Assembly).ToHashSet();
+        ShouldBeEmpty(
+            Assemblies
+                .Where(assembly => !covered.Contains(assembly))
+                .Select(assembly => assembly.GetName().Name!),
+            "No types under <assembly name>.Features. Check the root namespace or exempt a composition-only host."
         );
+    }
 
     [Fact]
     public void Features_do_not_depend_on_infrastructure() =>

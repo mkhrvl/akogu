@@ -4,9 +4,9 @@
 
 Follow the repository's established endpoint style: controllers, minimal APIs, or FastEndpoints. Mixing a second style into an existing API needs a deliberate decision, not a single change. When a new project has no API convention yet, suggest FastEndpoints and let the user choose. When the repository uses FastEndpoints, also read [FastEndpoints](fastendpoints.md).
 
-Whatever the framework, keep each operation's `*Request`, `*Response`, and optional `*Validator` in its feature slice, laid out as in [slice files](architecture.md#slice-files), and omit contracts that do not exist. With minimal APIs, give each operation its own endpoint class or static handler in the slice; with controllers, keep actions thin adapters over the slice. Endpoint contracts are feature-specific; duplicate rather than share across independently evolving endpoints.
+Whatever the framework, keep each operation's `*Request`, `*Response`, and optional `*Validator` in its feature slice, laid out as in [slice files](architecture.md), and omit contracts that do not exist. With minimal APIs, give each operation its own endpoint class or static handler in the slice; with controllers, keep actions thin adapters over the slice. Endpoint contracts are feature-specific; duplicate rather than share across independently evolving endpoints.
 
-Give JSON request DTOs nullable properties without `required`, and let a FluentValidation validator own requiredness, so an omitted property and an explicit `null` take the same validation path. Document requiredness in OpenAPI independently of C# nullability: `Microsoft.AspNetCore.OpenApi` for controllers and minimal APIs, the FastEndpoints OpenAPI package in FastEndpoints repositories. Validators check transport rules; database or external I/O in a validator is reserved for a rule that genuinely belongs at the boundary.
+Use FluentValidation so an omitted JSON field and an explicit `null` take the same validation path. Document requiredness in OpenAPI independently of C# nullability: `Microsoft.AspNetCore.OpenApi` for controllers and minimal APIs, the FastEndpoints OpenAPI package in FastEndpoints repositories. Validators check transport rules; database or external I/O in a validator is reserved for a rule that genuinely belongs at the boundary.
 
 Require authentication by default through a fallback authorization policy. Public routes, such as health probes, opt out explicitly with `AllowAnonymous()`. Implement API-key or custom credentials as ASP.NET Core authentication schemes so authorization sees a real principal. UI-level permission checks are for usability; the entry point enforces the policy.
 
@@ -28,7 +28,7 @@ Every error response, whether from a validator, a mapped `ErrorOr` result, or an
 }
 ```
 
-`type` is the RFC 9110 section for the status and `title` its standard phrase, except validation responses, which use "One or more validation errors occurred."; both come from one shared `ProblemTypes` helper used by every path; a custom documented `type` URI is unnecessary because each error's `code` already distinguishes errors. FastEndpoints produces this format once configured as in [FastEndpoints](fastendpoints.md#configuration), and builds `ToProblem` on its own `ProblemDetails` ([error results](fastendpoints.md#error-results)). Controllers and minimal APIs emit the same wire format through an application-owned contract, never by depending on the FastEndpoints CLR type:
+`type` is the RFC 9110 section for the status and `title` its standard phrase, except validation responses, which use "One or more validation errors occurred."; both come from one shared `ProblemTypes` helper used by every path; a custom documented `type` URI is unnecessary because each error's `code` already distinguishes errors. FastEndpoints produces this format once configured as in [FastEndpoints](fastendpoints.md), and builds `ToProblem` on its own `ProblemDetails` ([error results](fastendpoints.md)). Controllers and minimal APIs emit the same wire format through an application-owned contract, never by depending on the FastEndpoints CLR type:
 
 ```csharp
 internal sealed record ApiProblem
@@ -45,7 +45,7 @@ internal sealed record ApiProblem
 internal sealed record ApiProblemError(string Name, string Reason, string Code);
 ```
 
-For controllers and minimal APIs, one shared `ToProblem(HttpContext)` extension maps `ErrorOr` errors to this contract: `Instance` from the request path, `TraceId` from `HttpContext.TraceIdentifier`, each error's `Name` from its `name` metadata with the first segment camelCased as FastEndpoints does (`generalErrors` when absent), and `Detail` when there is exactly one error. It returns `TypedResults.Json(problem, statusCode: problem.Status, contentType: "application/problem+json")`. FastEndpoints repositories use the [FastEndpoints implementation](fastendpoints.md#error-results); both follow the status mapping below. The first error's type decides the status unless the caller passes one:
+For controllers and minimal APIs, one shared `ToProblem(HttpContext)` extension maps `ErrorOr` errors to this contract: `Instance` from the request path, `TraceId` from `HttpContext.TraceIdentifier`, each error's `Name` from its `name` metadata with the first segment camelCased as FastEndpoints does (`generalErrors` when absent), and `Detail` when there is exactly one error. It returns `TypedResults.Json(problem, statusCode: problem.Status, contentType: "application/problem+json")`. FastEndpoints repositories use the [FastEndpoints implementation](fastendpoints.md); both follow the status mapping below. The first error's type decides the status unless the caller passes one:
 
 | ErrorOr type | Status | `type` (RFC 9110) | `title` |
 | --- | --- | --- | --- |

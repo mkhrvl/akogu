@@ -1,6 +1,9 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using static __NAME__.Tests.Architecture.ApplicationCode;
 
 namespace __NAME__.Tests.Architecture;
@@ -52,15 +55,63 @@ public sealed partial class SourceTests
     }
 
     [Fact]
-    public void Bound_options_are_validated_on_start() =>
+    public void Inline_AddOptions_bindings_validate_on_start() =>
         ShouldBeEmpty(
-            from file in FilesIn("src", "*.cs")
-            from Match registration in OptionsRegistrationRegex().Matches(Read(file))
+            from file in SourceFiles("src")
+            from call in Parse(file).DescendantNodes().OfType<InvocationExpressionSyntax>()
             where
-                registration.Value.Contains(".Bind", StringComparison.Ordinal)
-                && !registration.Value.Contains(".ValidateOnStart(", StringComparison.Ordinal)
+                call.Expression
+                    is MemberAccessExpressionSyntax
+                    {
+                        Name: GenericNameSyntax { Identifier.ValueText: "AddOptions" }
+                    }
+            let chain = ChainedMethods(call).ToArray()
+            where
+                chain.Any(name => name is "Bind" or "BindConfiguration")
+                && !chain.Contains("ValidateOnStart")
             select file,
             "Use AddOptionsWithValidateOnStart<T>().BindConfiguration(...).ValidateDataAnnotations()"
+        );
+
+    [Fact]
+    public void Single_top_level_types_match_their_file_names() =>
+        ShouldBeEmpty(
+            from file in SourceFiles("src")
+            let root = Parse(file)
+            where !root.Members.OfType<GlobalStatementSyntax>().Any()
+            let types = root.DescendantNodes()
+                .OfType<BaseTypeDeclarationSyntax>()
+                .Where(type =>
+                    type.Parent is CompilationUnitSyntax or BaseNamespaceDeclarationSyntax
+                )
+                .ToArray()
+            where
+                types is [var type]
+                && !type.Modifiers.Any(token => token.IsKind(SyntaxKind.PartialKeyword))
+                && Path.GetFileNameWithoutExtension(file) != type.Identifier.ValueText
+            select file,
+            "Name the file after its top-level type"
+        );
+
+    [Fact]
+    public void Fact_and_Theory_classes_end_with_Tests() =>
+        ShouldBeEmpty(
+            from file in SourceFiles("tests")
+            from type in Parse(file).DescendantNodes().OfType<ClassDeclarationSyntax>()
+            where
+                !type.Identifier.ValueText.EndsWith("Tests", StringComparison.Ordinal)
+                && type.Members.OfType<MethodDeclarationSyntax>()
+                    .SelectMany(method => method.AttributeLists)
+                    .SelectMany(list => list.Attributes)
+                    .Any(attribute =>
+                        attribute.Name.GetLastToken().ValueText
+                            is "Fact"
+                                or "Theory"
+                                or "FactAttribute"
+                                or "TheoryAttribute"
+                    )
+            select file,
+            "Name the test class after the subject with a Tests suffix"
         );
 
     [Fact]
@@ -69,6 +120,24 @@ public sealed partial class SourceTests
             FilesIn("src", "*.razor").Where(file => InjectDirectiveRegex().IsMatch(Read(file))),
             "Declare [Inject] private IFoo Foo { get; set; } = null!; in the .razor.cs partial class"
         );
+
+    private static IEnumerable<string> SourceFiles(string folder) =>
+        FilesIn(folder, "*.cs").Where(file => !GeneratedFileRegex().IsMatch(file));
+
+    private static CompilationUnitSyntax Parse(string file) =>
+        CSharpSyntaxTree.ParseText(Read(file)).GetCompilationUnitRoot();
+
+    private static IEnumerable<string> ChainedMethods(InvocationExpressionSyntax call)
+    {
+        while (
+            call.Parent
+                is MemberAccessExpressionSyntax { Parent: InvocationExpressionSyntax next } member
+        )
+        {
+            yield return member.Name.Identifier.ValueText;
+            call = next;
+        }
+    }
 
     private static string Read(string file) => File.ReadAllText(Path.Combine(RepositoryRoot, file));
 
@@ -83,11 +152,14 @@ public sealed partial class SourceTests
             : [];
     }
 
-    [GeneratedRegex(@"\.AddOptions<[^;]*;")]
-    private static partial Regex OptionsRegistrationRegex();
-
     [GeneratedRegex(@"^@inject\b", RegexOptions.Multiline)]
     private static partial Regex InjectDirectiveRegex();
+
+    [GeneratedRegex(
+        @"\.(g(\.i)?|designer|generated)\.cs$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
+    )]
+    private static partial Regex GeneratedFileRegex();
 
     [GeneratedRegex("/(bin|obj)/")]
     private static partial Regex BuildOutputRegex();

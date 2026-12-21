@@ -15,7 +15,13 @@ awk -F';' '{
 
 echo
 echo "Architecture tests"
-grep -hoE 'public void \w+' tests/*/*Tests.cs | sed -E 's/public void /- /; s/_/ /g'
+# The last argument of each baseline ShouldBeEmpty call is its remediation.
+awk '
+  /public void / { rule = $3; sub(/\(.*/, "", rule); gsub(/_/, " ", rule); print "- " rule }
+  /ShouldBeEmpty\(/ { checking = 1 }
+  checking && /^            ".*"$/ { message = $0; sub(/^ +"/, "", message); sub(/"$/, "", message) }
+  /^        \);/ && message { print "  " message; message = ""; checking = 0 }
+' tests/*/*Tests.cs
 
 echo
 echo "Analyzers and naming: see $PWD/.editorconfig"

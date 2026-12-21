@@ -1,16 +1,16 @@
 # C# conventions
 
-Formatting and mechanically enforceable rules belong to CSharpier and the [enforcement baseline](project-setup.md#enforcement-baseline); these rules cover what needs judgement.
+Formatting and mechanically enforceable rules belong to CSharpier and the [enforcement baseline](project-setup.md); these rules cover what needs judgement.
 
 ## Types and visibility
 
-Declare classes and record classes `internal sealed` by default; other type kinds (interfaces, enums, structs, static classes) default to `internal`. Make a type `public` only when another assembly consumes it or a framework requires it, and leave a class unsealed only when it is designed for inheritance. A framework that compiles generated code into its own assembly, such as Wolverine for message handlers, requires public handlers, handler methods, and messages; every type in those public signatures must then be public too (CS0050, CS0051). That surface is forced, not drift; keep the types outside it internal. xUnit test classes are the common case: they must be `public` (analyzer xUnit1000), so declare them `public sealed`. Test projects reach internal types through `<InternalsVisibleTo Include="<Name>.Tests.Unit" />` (and the other test assemblies) in the production project file.
+Declare classes and record classes `internal sealed` by default; other type kinds (interfaces, enums, structs, static classes) default to `internal`. Make a type `public` only when another assembly consumes it or a framework requires it, and leave a class unsealed only when it is designed for inheritance. For [Wolverine](wolverine.md), account for the separate assembly that calls the handler. Test projects reach internal types through `<InternalsVisibleTo Include="<Name>.Tests.Unit" />` and equivalent entries in the production project.
 
-Give each top-level type its own file named after the type. Exceptions: tightly coupled immutable records forming one snapshot, and request subtypes used only by their primary request.
+Keep top-level types separate unless they form one immutable snapshot or a primary request and the subtypes used only by that request.
 
 ## Constructors and dependencies
 
-Use traditional constructors for any type that receives dependencies: handlers, endpoints, services, adapters, middleware, workers, and test helpers. Razor components are the exception ([Blazor](blazor.md#component-files)).
+Use traditional constructors for any type that receives dependencies: handlers, endpoints, services, adapters, middleware, workers, and test helpers. Razor components are the exception ([Blazor](blazor.md)).
 
 Primary constructors fit records and pure pass-through types whose parameters only flow to a base constructor or initializers, such as `class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)`.
 
@@ -44,7 +44,7 @@ internal sealed record CreateFooCommand
 }
 ```
 
-HTTP request DTOs are the exception: they use nullable properties without `required`, because System.Text.Json rejects a missing `required` property before the validator runs (see [HTTP](http.md#inbound-endpoints)).
+For inbound JSON, let [request validation](http.md) handle omissions. System.Text.Json rejects a missing `required` property before validation runs.
 
 ## Expressions
 

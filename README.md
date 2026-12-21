@@ -61,3 +61,7 @@ scripts/snapshot-project.sh ~/some-repo
 ```
 
 Copies the project's `.agents/skills/*` directories that are missing from, or differ from, the global skills. A snapshot marked as a variant may be a deliberate project override or simply an older copy of a global skill.
+
+## Testing the .NET baseline
+
+Run `tests/dotnet-conventions/run.sh` with Bash, GNU sed, and the .NET 10 SDK. It installs the skill's baseline in a temporary solution, checks accepted examples with warnings as errors, then verifies that every architecture rule rejects an invalid example. The SQL Server fixture reads EF Core metadata without opening a connection. Add a rejected example for each new rule.

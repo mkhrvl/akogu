@@ -4,13 +4,13 @@
 
 EF Core stays the default for table-backed reads and writes. Use Dapper for stored procedures, multiple result sets, output parameters, reports, legacy result shapes, and set-based SQL that LINQ expresses poorly or translates inefficiently. Choose by data movement and round trips rather than the tool: keep work in SQL when it filters, joins, aggregates, or mutates data close to the database, and keep workflow orchestration and validation in application code.
 
-Dapper code is raw SQL, so it lives in `Infrastructure` behind a port ([architecture](architecture.md#dependency-direction)). Group it in one data-access class per area. Materialize straight into the port's result type when its properties match the result columns one-to-one; otherwise read into a private row record and map explicitly, so a column rename never reaches application code.
+Dapper code is raw SQL, so it lives in `Infrastructure` behind a port ([architecture](architecture.md)). Group it in one data-access class per area. Materialize straight into the port's result type when its properties match the result columns one-to-one; otherwise read into a private row record and map explicitly, so a column rename never reaches application code.
 
 ## Connections
 
-Beside EF Core, run Dapper on the context's connection through one shared helper: take `Database.GetDbConnection()`, open it only when it is closed, and close only a connection the helper opened. Dapper then shares the context's connection string, pooling, and interceptors.
+Beside EF Core, run Dapper on the context's connection through one shared helper: take `Database.GetDbConnection()`, open it only when it is closed, and close only a connection the helper opened. Dapper executes commands directly on the connection. EF Core command interceptors do not run for those calls. Apply any required auditing, access controls, or telemetry on the Dapper path too.
 
-Dapper does not enlist in an EF Core transaction on its own. Inside one, pass `transaction: dbContext.Database.CurrentTransaction?.GetDbTransaction()` on every command; SqlClient rejects a command without it on a connection with a pending transaction. Under provider retries, run the whole unit through `Database.CreateExecutionStrategy()` as in [persistence](persistence.md#saving-and-transactions); a Dapper call outside the strategy is not retried.
+Dapper does not enlist in an EF Core transaction on its own. Inside one, pass `transaction: dbContext.Database.CurrentTransaction?.GetDbTransaction()` on every command; SqlClient rejects a command without it on a connection with a pending transaction. Under provider retries, run the whole unit through `Database.CreateExecutionStrategy()` as in [persistence](persistence.md); a Dapper call outside the strategy is not retried.
 
 Without EF Core, register the provider's client once (an `NpgsqlDataSource`, or a factory over `SqlConnection`, through the Aspire client integration where one exists), and open a connection per operation with `await using`.
 
@@ -43,4 +43,4 @@ Alias columns in SQL (`AS`) to match property names rather than adding custom ty
 
 Version every procedure, view, or function the code calls with the schema: in an EF Core migration (`migrationBuilder.Sql`) for a code-first database, or in the repository's database project for a database-first one. When another application consumes a procedure, leave it unchanged and add a new procedure for the new contract, such as `usp_Foo_List_v2`, rather than branching the old one on a mode parameter.
 
-Integration tests run each statement and procedure against the real provider ([testing](testing.md#projects-and-test-levels)); a mapping mistake compiles and fails only at runtime.
+Integration tests run each statement and procedure against the real provider ([testing](testing.md)); a mapping mistake compiles and fails only at runtime.

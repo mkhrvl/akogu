@@ -2,19 +2,19 @@
 
 ## Vertical slices
 
-Organize application code by vertical slice: keep an operation's endpoint or handler, contracts, validation, mapping, and operation-specific collaborators together under `Features/<Area>/<Operation>`. Larger areas may group related operations under `Features/<Area>/<Capability>/<Operation>`; in a [modular solution](#modular-solutions) the module is the area. Give shared domain, infrastructure, and cross-cutting concerns their own roots (`Domain`, `Infrastructure`) only when they serve several features. Add subfolders when they make related work easier to find and new files easier to place; file count alone does not justify nesting, and roots need not mirror each other's trees.
+Organize application code by vertical slice: keep an operation's endpoint or handler, contracts, validation, mapping, and operation-specific collaborators together under `Features/<Area>/<Operation>`. Larger areas may group related operations under `Features/<Area>/<Capability>/<Operation>`; in a modular solution the module is the area. Give shared domain, infrastructure, and cross-cutting concerns their own roots (`Domain`, `Infrastructure`) only when they serve several features. Add subfolders when they make related work easier to find and new files easier to place; file count alone does not justify nesting, and roots need not mirror each other's trees.
 
 Name operation folders and types with verbs: `Create` for a new independently identifiable entity, `Update` for ordinary maintenance, a precise verb for a state transition (`Approve`, `Deactivate`), and `Add` only for a member or association. Integration and messaging slices name the flow and its direction instead, seen from the internal system the host integrates for, not from whichever side opens the connection: `Send` for an internal request passed on to an external system, `Receive` for data arriving from an external system whatever the transport (push, callback, polling, file drop), and `Deliver` for background fulfillment of persisted work in either direction. Routes and vendor contracts keep the vendor's wording. Keep each lifecycle transition its own slice even when one screen presents them together.
 
-Keep Commands, Queries, Results, and HTTP contracts with their owning operation. Collect nothing into generic `Application`, `Contracts`, `Services`, or `Helpers` roots; within a feature, group helpers by responsibility (`Reporting`, `ExpiryReminders`). A feature-local `Services/` folder holds injected collaborators that the endpoint or handler delegates part of its workflow to, where that part needs I/O or state, such as persistence, a cache, or a port. Its presence signals that the slice offloads substantial work. Pure helpers (mappers, builders, serializers) and error catalogs stay at the slice root, and ports go in `Ports/`.
+Keep Commands, Queries, Results, and HTTP contracts with their owning operation. Collect nothing into generic `Application`, `Contracts`, `Services`, or `Helpers` roots; within a feature, group helpers by responsibility (`Reporting`, `ExpiryReminders`). A feature-local `Services/` folder holds injected collaborators that the endpoint or handler delegates part of its workflow to, where that part needs I/O or state, such as persistence, a cache, or a port. Its presence signals that the slice offloads substantial work. Pure helpers (mappers, builders, serializers) and error catalogs stay at the slice root.
 
 ## Slice files
 
-Each operation is a folder, such as `Features/Foos/CreateFoo/`, holding one same-named file per type: `CreateFooEndpoint.cs`, `CreateFooRequest.cs`, `CreateFooValidator.cs`, `CreateFooResponse.cs` (or the command, validator, result, and handler). Types that [share a file](csharp.md#types-and-visibility) by exception stay with their primary type.
+An operation folder such as `Features/Foos/CreateFoo/` can contain `CreateFooEndpoint.cs`, `CreateFooRequest.cs`, `CreateFooValidator.cs`, `CreateFooResponse.cs` (or the command, validator, result, and handler). Types that [share a file](csharp.md) by exception stay with their primary type.
 
 ## Endpoints as handlers
 
-An endpoint whose operation has one production caller is that operation's handler. It holds the workflow as a visible sequence (receive input, load state, call domain or integration behavior, persist, map the result) and delegates focused domain, infrastructure, or reusable work; a cohesive endpoint has no line limit. Keep business rules in domain types, where unit tests cover them cheaply, so the endpoint is orchestration that integration tests exercise once per path. Such an endpoint always has a request validator for transport shape; field checks that need I/O run in the endpoint's workflow ([FastEndpoints](fastendpoints.md#handler-side-field-failures)).
+An endpoint whose operation has one production caller is that operation's handler. It holds the workflow as a visible sequence (receive input, load state, call domain or integration behavior, persist, map the result) and delegates focused domain, infrastructure, or reusable work; a cohesive endpoint has no line limit. Keep business rules in domain types, where unit tests cover them cheaply, so the endpoint is orchestration that integration tests exercise once per path. Such an endpoint always has a request validator for transport shape; field checks that need I/O run in the endpoint's workflow ([FastEndpoints](fastendpoints.md)).
 
 Extract a transport-independent operation only when a second production caller needs it: a UI such as Blazor, a worker, a consumer, a CLI, or another endpoint, in this host or another. Tests and file length do not earn that boundary. After extraction the endpoint keeps binding, authorization, HTTP errors, headers, streaming, and response shaping, and calls the handler.
 
@@ -22,7 +22,7 @@ Extract a transport-independent operation only when a second production caller n
 
 Names follow the transport. HTTP contracts are `*Request` and `*Response`; transport-independent contracts are `*Command` or `*Query`, `*CommandHandler` or `*QueryHandler`, `*CommandValidator`, and `*Result`: `CreateFooCommand`, `CreateFooCommandHandler`, `CreateFooCommandValidator`, `CreateFooResult`. The endpoint maps between the two, so Commands, Queries, and Results carry no HTTP statuses, headers, or ProblemDetails.
 
-A handler is a concrete `internal sealed` class with one method, `HandleAsync(TCommand command, CancellationToken cancellationToken)`, injected directly into its callers. Give it an interface only for the reasons in [application](application.md#composition-and-dependency-injection), never a generic `ICommandHandler<T>`. An input-free handler accepts only `CancellationToken`; do not create empty marker Commands or Queries.
+Inject the concrete handler directly into its callers. Give it an interface only for the reasons in [application](application.md), never a generic `ICommandHandler<T>`. An input-free handler accepts only `CancellationToken`; do not create empty marker Commands or Queries.
 
 A Command sent through a durable message bus, such as a Wolverine outbox message, keeps the `*Command` and `*CommandHandler` names, but the framework dictates its handler's shape: visibility, method name, discovery, and return type follow the framework rather than this section, and senders publish the Command instead of injecting the handler ([Wolverine](wolverine.md)). Name it for one unit of work, such as `DeliverLaboratoryOrderCommand`.
 
@@ -32,7 +32,7 @@ Return types:
 - `ErrorOr<Success>` for a write with nothing to return.
 - `ErrorOr<FooDetails>` for a query that can fail, such as not found; a plain value when it cannot.
 
-The handler validates its own input, because with no pipeline nothing else guarantees every caller does. It injects `IValidator<TCommand>`, validates before any other work, and returns failures as `Error.Validation` entries carrying the rule's stable code and the property name (see [error codes](domain.md#error-catalogs)). The endpoint's request validator checks only HTTP request shape; omit it when the request maps one-to-one onto the Command, so the same rules do not run twice.
+The handler validates its own input, because with no pipeline nothing else guarantees every caller does. It injects `IValidator<TCommand>`, validates before any other work, and returns failures as `Error.Validation` entries carrying the rule's stable code and the property name (see [error codes](domain.md)). The endpoint's request validator checks only HTTP request shape; omit it when the request maps one-to-one onto the Command, so the same rules do not run twice.
 
 ```csharp
 internal sealed class CreateFooCommandHandler
@@ -76,16 +76,16 @@ A mediator, dispatcher, generic decorator pipeline, event bus, or assembly scann
 
 ## Ports
 
-A **port** is an application-owned interface for an external or framework capability, such as `IEmailSender` or `IFooClient`. It lives in the consuming feature, beside the narrow request, result, and error types it exposes; group several under a local `Ports/` folder. Its adapter lives in `Infrastructure`. An `I` prefix alone does not make an interface a port.
+A **port** is an application-owned interface for an external or framework capability, such as `IEmailSender` or `IFooClient`. Keep each port and its request, result, and error types in the consuming feature's `Ports/` folder and corresponding `.Ports` namespace, even for one port. This separates outbound payloads from inbound HTTP requests. Its adapter lives in `Infrastructure`. An `I` prefix alone does not make an interface a port.
 
 Shape a port around the capability its callers need, not around the adapter class. One adapter may implement several related ports; keep the ports separate so a caller gains only the capability it asked for.
 
 ## Dependency direction
 
-`Features` do not depend on `Infrastructure`; `Infrastructure` depends on `Features` to implement their ports and owns their registration. `Domain` depends on nothing application-specific.
+Register adapters in `Infrastructure`, alongside their implementations.
 
-The EF Core `DbContext` is the one named exception: it lives with its configurations and migrations in `Infrastructure/Data` or a top-level `Data` root, and features use it directly as their persistence interface. Provider-specific APIs, raw SQL, direct connections, and provider exception interpretation stay in `Infrastructure` behind a port.
+Place the EF Core `DbContext`, configurations, and migrations in `Infrastructure/Data` or a top-level `Data` root. Features can use the context directly. Keep provider exception interpretation in the adapter.
 
 ## Modular solutions
 
-A modular solution splits the application into module projects, each owning one external system or business boundary, composed by a host. The module supplies the area, so slices sit directly at `Features/<Operation>` inside each module. Each module owns its `DbContext` in its own `Data` root, with migrations kept per module as in [persistence](persistence.md#migrations), and features use only their own module's context. List every module assembly in the architecture tests' `ApplicationCode.Assemblies`. With FastEndpoints, compose modules explicitly as in [FastEndpoints](fastendpoints.md#configuration).
+A modular solution splits the application into module projects, each owning one external system or business boundary, composed by a host. The module supplies the area, so slices sit directly at `Features/<Operation>` inside each module. Each module owns its `DbContext` in its own `Data` root, with migrations kept per module as in [persistence](persistence.md), and features use only their own module's context. List every module assembly in the architecture tests' `ApplicationCode.Assemblies`. With FastEndpoints, compose modules explicitly as in [FastEndpoints](fastendpoints.md).

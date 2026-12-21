@@ -4,7 +4,7 @@
 
 Represent expected business, validation, not-found, and conflict outcomes as result values rather than exceptions. Use the repository's established result abstraction; one result type per codebase. When the repository has none, use `ErrorOr<T>` unless project requirements indicate otherwise.
 
-Choose the error type by what the caller did wrong, because it decides the HTTP status (see [HTTP](http.md#error-responses)):
+Choose the error type by what the caller did wrong, because it decides the HTTP status (see [HTTP](http.md)):
 
 | ErrorOr type | Use for |
 | --- | --- |
