@@ -1,21 +1,21 @@
 ---
 name: codex
 description: >-
-  Delegate work to OpenAI Codex (the `codex` CLI) as a sub-agent — code review and second opinions, implementation in an isolated git worktree, or codebase research/debugging — then verify and integrate its result. Use whenever the user mentions Codex ("ask codex", "have codex do/review/check", "get codex's take", "run it by codex", "codex as a subagent"). Also use proactively when an independent model's view adds real value: reviewing a non-trivial diff or plan before calling it done, breaking a debugging deadlock after two failed hypotheses, or cross-checking a risky design decision.
+  Delegate work to OpenAI Codex (the `codex` CLI) as a sub-agent — code review and second opinions, implementation in an isolated git worktree, or codebase research/debugging — then verify and integrate its result. Use when the user requests a Codex or Astra consultation ("ask codex", "have codex do/review/check", "get codex's take", "run it by codex", "codex as a subagent"). Also use proactively when an independent model's view adds real value: reviewing a non-trivial diff or plan before calling it done, breaking a debugging deadlock after two failed hypotheses, or cross-checking a risky design decision.
 ---
 
 # Codex as a sub-agent
 
-Codex is a separate agent from a different model family. It is useful because its mistakes are uncorrelated with yours: a finding you both agree on is stronger, and a disagreement points to something worth checking. Treat its output as a colleague's report. Verify it before relaying or acting on it.
+Treat its output as a colleague's report. Verify it before relaying or acting on it.
 
-All runs go through `scripts/codex-run.sh` (next to this file). It closes stdin (otherwise `codex exec` waits on it), captures the final message and JSONL events, and reports the session id and any new worktree.
+All runs go through `scripts/codex-run.sh` (next to this file). It feeds the brief through stdin, captures the final message and JSONL events, and reports the session id and any new worktree.
 
 ## 1. Pick a mode
 
 | Need | Mode | Effect |
 |---|---|---|
 | Opinion, research, debugging hypotheses, plan critique | `read` | read-only sandbox in the current repo |
-| Review of a diff | `review` | Codex's built-in reviewer, plus `--uncommitted`, `--base <branch>` or `--commit <sha>` |
+| Review of a diff | `review` | Codex’s built-in reviewer with scope added to the brief from `--uncommitted`, `--base <branch>` or `--commit <sha>` |
 | Code changes | `write` | new detached worktree under `~/.codex/worktrees/`. Your working tree is never touched |
 | Follow-up on a previous run | `resume` | continues the same session and keeps its context |
 
@@ -23,15 +23,15 @@ Only use `write` when the user asked for Codex to implement something. For proac
 
 ## 2. Pick a model and reasoning effort
 
-Pick by the kind of task, not by how important it sounds.
+Honor the user's model choice. Otherwise use the first matching row.
 
-| Model / effort | Use for |
+| Task | Options |
 |---|---|
-| `--model luna` (`gpt-6-luna`), `high` (default) or `xhigh` | Trivial tasks: "where is X handled", listing call sites, a one-line fact about the repo, renames and other mechanical edits. It's a lighter model, so run it at `high`, and use `xhigh` when the trivial task is fiddly (many small spots to get right) |
-| `sol` (`gpt-6.1-sol`, default), `medium` | Everything that is not a review or second opinion: investigations, debugging, research, implementation |
-| `sol`, `high` | Reviews and second opinions only: `review` mode (where it is the default), plus `read` or `resume` runs whose brief asks Codex to critique a diff, plan, design, or decision |
+| Diff reviews, plan critiques and second opinions | GPT-6.3 Astra medium (default for `review`, pass `--model astra` for `read` or `resume`) |
+| Simple lookups and mechanical edits | `--model luna` (high by default, `--effort xhigh` for many related edits) |
+| Other research, debugging and implementation | GPT-6.2 Sol medium (default outside `review`) |
 
-sol accepts only `medium` or `high`, and luna only `high` or `xhigh`. The script rejects anything else. Don't raise non-review work to `high`; if a result comes back shallow, follow up with `resume` and a sharper brief. `resume` uses whatever `--model` you pass (default sol), so pass `--model luna` again to stay on luna, or omit it to move a luna session up to sol.
+Sol and Astra use medium only. For review follow-ups, pass `--model astra` even when the original review used the default. For a shallow answer, sharpen the brief.
 
 ## 3. Write a self-contained brief
 
@@ -51,13 +51,15 @@ From the repo root:
 ```bash
 ~/.claude/skills/codex/scripts/codex-run.sh --model luna    read   <brief.md>
 ~/.claude/skills/codex/scripts/codex-run.sh                 read   <brief.md>
-~/.claude/skills/codex/scripts/codex-run.sh --effort high   read   <second-opinion-brief.md>
+~/.claude/skills/codex/scripts/codex-run.sh --model astra   read   <second-opinion-brief.md>
 ~/.claude/skills/codex/scripts/codex-run.sh                 review <brief.md> --uncommitted
+~/.claude/skills/codex/scripts/codex-run.sh                 review <brief.md> --base main
+~/.claude/skills/codex/scripts/codex-run.sh --model astra   resume <session-id> <follow-up.md>
 ~/.claude/skills/codex/scripts/codex-run.sh                 write  <brief.md>
 ~/.claude/skills/codex/scripts/codex-run.sh                 resume <session-id> <brief.md> [<worktree>]
 ```
 
-- Choose the model and effort only through `--model`/`--effort`. Don't pass `-m` or `model_reasoning_effort` yourself. Other extra args pass through to `codex exec`.
+- Choose the model and effort only through `--model`/`--effort`. Don't pass `-m` or `model_reasoning_effort` yourself. Only `read` and `write` forward extra CLI arguments.
 - Runs take from about 30 seconds to many minutes. For anything beyond a quick question, run the Bash call with `run_in_background: true` and keep working, since you'll be notified when it exits. Otherwise set a generous `timeout` (up to 600000).
 - Run it outside the Bash sandbox if the sandbox blocks network access. Codex has to reach its model provider.
 - Several independent `read` runs can go in parallel.
@@ -70,7 +72,7 @@ From the repo root:
   git -C <worktree> status --short && git -C <worktree> diff
   ```
   Review the diff as you would a PR, and run the relevant tests yourself. To bring the changes over, apply the diff to the user's tree (`git -C <worktree> diff | git apply`, plus copies of any untracked files it lists). Or, if the user prefers, commit in the worktree on a new branch and merge. Then remove the worktree with `git worktree remove --force <worktree>`, and tell the user if you're leaving it in place.
-- **Follow-ups**: use `resume` with the session id so Codex keeps its context. For a write session, pass the worktree path so it keeps editing there.
+- **Follow-ups**: use `resume` with the session id so Codex keeps its context. Resume read-only by default. Pass the worktree path only to continue authorized edits.
 
 ## 6. Report
 
