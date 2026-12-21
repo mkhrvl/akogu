@@ -66,7 +66,6 @@ M:Dapper.SqlMapper.QuerySingleAsync``1(System.Data.IDbConnection,System.String,S
 M:Dapper.SqlMapper.QuerySingleOrDefaultAsync(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
 M:Dapper.SqlMapper.QuerySingleOrDefaultAsync(System.Data.IDbConnection,System.Type,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
 M:Dapper.SqlMapper.QuerySingleOrDefaultAsync``1(System.Data.IDbConnection,System.String,System.Object,System.Data.IDbTransaction,System.Nullable{System.Int32},System.Nullable{System.Data.CommandType});Pass a CommandDefinition with cancellationToken
-P:FastEndpoints.Endpoint`2.Logger;Inject ILogger<TEndpoint> into _logger
 P:FastEndpoints.Endpoint`2.Config;Inject IOptions<T> of a validated options class
 P:FastEndpoints.Endpoint`2.Env;Inject an options value that describes the behavior, and environment checks belong in composition
 M:FastEndpoints.ServiceResolverClient.Resolve``1;Use constructor injection

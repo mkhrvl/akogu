@@ -33,12 +33,10 @@ internal sealed class CreateFooValidator : Validator<CreateFooRequest>
 internal sealed class CreateFooEndpoint : Endpoint<CreateFooRequest, CreateFooResponse>
 {
     private readonly AppDbContext _db;
-    private readonly ILogger<CreateFooEndpoint> _logger;
 
-    public CreateFooEndpoint(AppDbContext db, ILogger<CreateFooEndpoint> logger)
+    public CreateFooEndpoint(AppDbContext db)
     {
         _db = db;
-        _logger = logger;
     }
 
     public override void Configure()
@@ -57,7 +55,7 @@ internal sealed class CreateFooEndpoint : Endpoint<CreateFooRequest, CreateFooRe
 
         _db.Foos.Add(foo.Value);
         await _db.SaveChangesAsync(ct);
-        _logger.LogInformation("Created foo {FooCode}", foo.Value.Code);
+        Logger.LogInformation("Created foo {FooCode}", foo.Value.Code);
 
         await Send.CreatedAtAsync<GetFooEndpoint>(
             new { id = foo.Value.Id },

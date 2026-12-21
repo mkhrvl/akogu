@@ -42,7 +42,7 @@ Keep local secrets in user secrets and deployed secrets in the deployment platfo
 
 ## Logging
 
-Use `ILogger<T>` with message templates, placing the log at the decision or failure point. Describe the operation and outcome, pass contextual values as template arguments, and pass a caught exception to the overload that accepts it.
+Inject `ILogger<T>` in application services. FastEndpoints handlers can use the built-in `Logger` or an injected `ILogger<TEndpoint>`. Log at the decision or failure point using message templates. Describe the operation and outcome, pass contextual values as template arguments, and pass a caught exception to the overload that accepts it.
 
 ```csharp
 _logger.LogError(
