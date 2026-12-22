@@ -74,6 +74,30 @@ public sealed partial class SourceTests
         );
 
     [Fact]
+    public void Endpoints_log_through_the_built_in_Logger() =>
+        ShouldBeEmpty(
+            from file in SourceFiles("src")
+            from type in Parse(file).DescendantNodes().OfType<ClassDeclarationSyntax>()
+            where IsFastEndpoint(type) && DeclaresLogger(type)
+            select $"{file}: {type.Identifier.ValueText}",
+            "Use the endpoint's Logger property, which logs under the endpoint type's category"
+        );
+
+    private static bool IsFastEndpoint(ClassDeclarationSyntax type) =>
+        type.BaseList?.Types.Any(baseType => EndpointBaseRegex().IsMatch(baseType.Type.ToString())) == true;
+
+    private static bool DeclaresLogger(ClassDeclarationSyntax type) =>
+        type
+            .Members.OfType<ConstructorDeclarationSyntax>()
+            .SelectMany(constructor => constructor.ParameterList.Parameters)
+            .Concat(type.ParameterList?.Parameters ?? [])
+            .Select(parameter => parameter.Type)
+            .Concat(type.Members.OfType<PropertyDeclarationSyntax>().Select(property => property.Type))
+            .OfType<TypeSyntax>()
+            .SelectMany(declared => declared.DescendantTokens())
+            .Any(token => token.ValueText is "ILogger" or "ILoggerFactory");
+
+    [Fact]
     public void Single_top_level_types_match_their_file_names() =>
         ShouldBeEmpty(
             from file in SourceFiles("src")
@@ -233,6 +257,9 @@ public sealed partial class SourceTests
 
     [GeneratedRegex(@"^[0-9]{14}_")]
     private static partial Regex MigrationTimestampRegex();
+
+    [GeneratedRegex(@"^(\w+\.)*(Ep\.|(?!I[A-Z])\w*Endpoint(With\w+)?(<|$))")]
+    private static partial Regex EndpointBaseRegex();
 
     [GeneratedRegex(@"^@inject\b", RegexOptions.Multiline)]
     private static partial Regex InjectDirectiveRegex();

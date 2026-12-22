@@ -83,7 +83,7 @@ done <rules
 while read -r remedy; do
   grep -Fq "$remedy" failures || { cat failures; echo "Missing diagnostic: $remedy" >&2; exit 1; }
 done <remedies
-for violation in Orders.AccidentalController InvalidRequest.Code IPort.GetOrders Repository.Get Repository.FromContext Domain.Code '  Module' 'Rejected.cs: BadCommandHandler' 'Rejected.cs: MisplacedHelper' Wrong.cs BadName.cs; do
+for violation in Orders.AccidentalController InvalidRequest.Code IPort.GetOrders Repository.Get Repository.FromContext Domain.Code '  Module' 'Rejected.cs: BadCommandHandler' 'Rejected.cs: MisplacedHelper' 'Rejected.cs: InjectedLoggerEndpoint' Wrong.cs BadName.cs; do
   grep -Fq "$violation" failures || { cat failures; echo "Missing $violation" >&2; exit 1; }
 done
 echo 'Rejected examples detected.'

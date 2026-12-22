@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Sample.Web.Features.Orders
 {
@@ -91,5 +92,20 @@ namespace Sample.Web.Features.Orders
         private static int Read() => 1;
 
         public static int Calculate() => Read();
+    }
+}
+
+namespace Sample.Web.Features.Orders.GetOrder
+{
+    internal sealed class InjectedLoggerEndpoint : Endpoint<int>
+    {
+        private readonly ILogger<InjectedLoggerEndpoint> _logger;
+
+        public InjectedLoggerEndpoint(ILogger<InjectedLoggerEndpoint> logger)
+        {
+            _logger = logger;
+        }
+
+        internal void Log() => _logger.LogInformation("Read order");
     }
 }

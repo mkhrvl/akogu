@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 internal static class Program;
 
@@ -53,5 +55,37 @@ namespace Sample.Web.Features.Orders
         internal bool HasItems() => Count > 0;
 
         internal int Total => Count;
+    }
+}
+
+namespace Sample.Web.Features.Orders.GetOrder
+{
+    internal abstract class Endpoint<TRequest>
+    {
+        protected ILogger? Logger { get; init; }
+    }
+
+    internal sealed class GetOrderEndpoint : Endpoint<int>
+    {
+        internal void Log() => Logger?.LogInformation("Read order");
+    }
+
+    internal sealed class LoggingFilter : IEndpointFilter
+    {
+        private readonly ILogger<LoggingFilter> _logger;
+
+        public LoggingFilter(ILogger<LoggingFilter> logger)
+        {
+            _logger = logger;
+        }
+
+        public ValueTask<object?> InvokeAsync(
+            EndpointFilterInvocationContext context,
+            EndpointFilterDelegate next
+        )
+        {
+            _logger.LogInformation("Filtered");
+            return next(context);
+        }
     }
 }
