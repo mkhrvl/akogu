@@ -51,6 +51,7 @@ link_into() {
   local src_root="$1" dest_root="$2" bucket="$3"
   run mkdir -p "$dest_root"
   for src in "$src_root"/*/; do
+    [[ -d "$src" ]] || continue
     src="${src%/}"
     local name dest
     name="$(basename "$src")"

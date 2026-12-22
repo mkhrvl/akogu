@@ -5,11 +5,6 @@
       "note": "Use GPT-6.3 Astra medium for reviews and second opinions and GPT-6.2 Sol medium for general work. Combine review scope with the brief and resume read-only unless given a worktree."
     }
   },
-  "codex/skills": {
-    "unslop": {
-      "status": "local"
-    }
-  },
   "skills/aspire": {
     "aspire": {
       "status": "pristine",
