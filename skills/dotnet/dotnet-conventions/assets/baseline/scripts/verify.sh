@@ -16,7 +16,7 @@ dotnet csharpier check .
 dotnet build __NAME__.slnx -c Release -p:TreatWarningsAsErrors=true
 for project in tests/*.Tests.Unit/*.csproj tests/*.Tests.Architecture/*.csproj; do
   [[ -f "$project" ]] || continue
-  dotnet test --project "$project" -c Release --no-build
+  dotnet test --project "$project" -c Release --no-build --results-directory artifacts/test --report-xunit-trx
 done
 
 if [[ "${1:-}" == --all ]]; then

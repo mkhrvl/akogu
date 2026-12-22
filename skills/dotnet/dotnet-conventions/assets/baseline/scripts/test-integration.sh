@@ -35,6 +35,6 @@ dotnet build "${projects[0]}" --nologo --verbosity quiet
 
 # --timeout only requests cancellation, so a hung host shutdown ignores it. The hang dump kills the process.
 scripts/with-test-lock.sh dotnet test --project "${projects[0]}" --no-build --no-progress \
-  --results-directory artifacts/test \
+  --results-directory artifacts/test --report-xunit-trx \
   --hangdump --hangdump-timeout 10m --hangdump-type Heap \
   "$@"
