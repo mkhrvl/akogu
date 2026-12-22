@@ -68,7 +68,11 @@ Integration test projects own a collection-scoped database container that migrat
 ## Commands
 
 ```sh
-dotnet test --project path/to/Tests.csproj --filter-method "Namespace.Type.Method"
-dotnet test --project path/to/Tests.csproj --filter-class "Namespace.Type"
-dotnet test --project path/to/Tests.csproj
+dotnet test --project path/to/Tests.Unit.csproj --filter-method "Namespace.Type.Method"
+./scripts/test-integration.sh [<project>] --filter-class "Namespace.Type"
+./scripts/verify.sh --all
 ```
+
+Run integration tests through the repository's scripts, which hold a machine-wide lock: parallel agent sessions otherwise start enough database containers to stall each other. Run them in the background, since a run may queue. `scripts/with-test-lock.sh <command>` covers any other command that starts test containers. A suite with no test activity for 10 minutes is killed and leaves a dump in `artifacts/test/`.
+
+Run the affected integration classes while working, and the full suite once, on the finished branch before it merges.

@@ -17,7 +17,7 @@
     {
       "name": "verify",
       "group": "pre-push",
-      "command": "sh",
+      "command": "bash",
       "args": ["scripts/verify.sh"]
     }
   ]

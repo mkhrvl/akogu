@@ -20,4 +20,8 @@
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.Clock.txt;$(MSBuildThisFileDirectory)BannedSymbols.Tests.txt"
                      Condition="$(MSBuildProjectName.Contains('.Tests.'))" />
   </ItemGroup>
+
+  <ItemGroup Condition="$(MSBuildProjectName.Contains('.Tests.'))">
+    <PackageReference Include="Microsoft.Testing.Extensions.HangDump" />
+  </ItemGroup>
 </Project>

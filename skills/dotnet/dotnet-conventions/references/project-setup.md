@@ -15,7 +15,9 @@ BannedSymbols.Tests.txt               # test-only bans
 .csharpierignore
 .config/dotnet-tools.json
 .husky/                              # pre-commit formatting, pre-push verification
-scripts/verify.sh                    # the local mirror of the CI build stage
+scripts/verify.sh                    # the local mirror of the CI build stage; --all adds integration tests
+scripts/test-integration.sh          # selected integration tests, under the machine-wide lock
+scripts/with-test-lock.sh            # the lock itself, identical in every repository
 scripts/check-migrations.sh          # only with EF Core code-first
 scripts/outdated.sh
 src/<Name>.AppHost/                  # Aspire local orchestration
@@ -83,7 +85,7 @@ Pin tools in a local manifest at `.config/dotnet-tools.json` (`dotnet new tool-m
 
 The pre-commit hook formats staged C# files as a safety net; formatting still happens during the work, before review. The pre-push hook runs `scripts/verify.sh` and rejects edits to migrations already on the shared branch. `HUSKY=0` skips hooks, for CI or emergencies. In a repository that already uses Node, also scan staged files for secrets with a `secretlint` pre-commit task.
 
-`scripts/verify.sh` runs what the CI build stage runs. Integration tests need Docker and run from a separate script and CI stage. When deployment consumes published output, CI also runs `dotnet publish -c Release` for each deployable project.
+`scripts/verify.sh` runs what the CI build stage runs. Integration tests need Docker and run in a separate CI stage, locally through `scripts/verify.sh --all` or `scripts/test-integration.sh` (see [testing](testing.md)). Keep these script names in every repository. When deployment consumes published output, CI also runs `dotnet publish -c Release` for each deployable project.
 
 ## Aspire AppHost and ServiceDefaults
 
