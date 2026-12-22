@@ -26,14 +26,14 @@ Run exploration, implementer and merger subagents on a lower-cost model at mediu
 
 2. (optional) When several tickets need the same unfamiliar context, use an **exploration subagent** to gather it - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+3. Create the integration branch and run the repo's fast checks (the ones its pre-push hook or CI build runs) on it before starting any ticket. If they fail, have a fresh **implementer subagent** fix the cause in its own commit first, so every ticket starts from a passing branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
-4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
+4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Create each worktree from the integration branch with `git -C <repo> worktree add`; automatic worktree isolation can pick the wrong repo or branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - calls the Skill tool with `testing` to build the ticket test-first;
    - merges the integration branch tip into its own branch before reporting done, then runs the fast checks and the integration tests its ticket affects. The full suite waits for step 8. Integration runs go through the repo's own script, in the background, so parallel tickets queue instead of overlapping
 
-5. Once an **implementer subagent** completes, squash its work into **one commit** on the integration branch with a **merger subagent**. The commit message names the ticket, so the user can review the branch ticket by ticket.
+5. Once an **implementer subagent** completes, squash its work into **one commit** on the integration branch with a **merger subagent**. The commit message names the ticket, so the user can review the branch ticket by ticket. Land tickets in the order they finish, not in ticket-number order, so the remaining implementers merge and test against them.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 

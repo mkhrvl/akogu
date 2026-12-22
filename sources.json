@@ -221,7 +221,7 @@
         "path": "skills/engineering/implement-spec",
         "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
       },
-      "note": "Implementers build tickets with testing instead of upstream tdd. Exploration, implementer and merger subagents run on a lower-cost model at medium effort; exploration only for context several tickets share. Each ticket runs only its affected integration tests and lands as one squashed commit; the full suite runs once on the finished branch."
+      "note": "Implementers build tickets with testing instead of upstream tdd. Exploration, implementer and merger subagents run on a lower-cost model at medium effort; exploration only for context several tickets share. Each ticket runs only its affected integration tests and lands as one squashed commit, in the order tickets finish; the coordinator creates worktrees with git from the integration branch; the fast checks run on that branch before any ticket and the full suite runs once on the finished branch."
     },
     "improve-codebase-architecture": {
       "status": "pristine",
