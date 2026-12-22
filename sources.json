@@ -319,7 +319,7 @@
       "upstream": {
         "repo": "https://github.com/dotnet/skills.git",
         "path": "plugins/dotnet-diag/skills/analyzing-dotnet-performance",
-        "commit": "e7ec5a77a0eddae4ccab6cb28081c5a788722568"
+        "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412"
       }
     },
     "dotnet-conventions": {
