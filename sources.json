@@ -113,7 +113,7 @@
       "upstream": {
         "repo": "https://github.com/QingYunA/answer-me-with-html.git",
         "path": "skills/answer-me-with-html",
-        "commit": "2025df59acca9ebf3eccb3cd3ccb73b9fac6157a"
+        "commit": "e54040e79153ff1b349f125db318da9df9549a66"
       },
       "note": "Description narrowed to explicit requests and diagrams that text cannot carry, replacing upstream's use-it-liberally trigger (promoted from project copies)."
     },
@@ -186,7 +186,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/domain-modeling",
-        "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217"
+        "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
       }
     },
     "git-commit": {
