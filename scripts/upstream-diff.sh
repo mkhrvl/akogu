@@ -7,6 +7,11 @@
 # Diff direction is upstream -> akogu: `-` lines are upstream, `+` lines are ours.
 set -euo pipefail
 
+if ! command -v jq >/dev/null; then
+  echo "upstream-diff.sh: jq is required but not on PATH" >&2
+  exit 1
+fi
+
 AKOGU="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CACHE="${AKOGU_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/akogu/upstream}"
 
