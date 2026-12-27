@@ -113,7 +113,7 @@
       "upstream": {
         "repo": "https://github.com/QingYunA/answer-me-with-html.git",
         "path": "skills/answer-me-with-html",
-        "commit": "e54040e79153ff1b349f125db318da9df9549a66"
+        "commit": "0cb929d89232ab64a70c96620410f026a43b087a"
       },
       "note": "Description narrowed to explicit requests and diagrams that text cannot carry, replacing upstream's use-it-liberally trigger (promoted from project copies)."
     },
