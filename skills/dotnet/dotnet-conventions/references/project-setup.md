@@ -80,7 +80,7 @@ Pin tools in a local manifest at `.config/dotnet-tools.json` (`dotnet new tool-m
 | CSharpier | `csharpier` | The only C# formatter: `dotnet csharpier format <paths>` after edits, `dotnet csharpier check .` in CI. `.csharpierignore` excludes migrations and generated code. |
 | Husky.Net | `husky` | Git hooks. Run `dotnet husky install` once per clone. |
 | dotnet-outdated | `dotnet-outdated-tool` | `scripts/outdated.sh` runs `dotnet outdated --recursive` to report stale packages for a deliberate update pass. |
-| Aspire CLI | `aspire.cli` | Creates, runs, and inspects the AppHost (`aspire start`, `aspire ps`); see the `aspire` skill. |
+| Aspire CLI | `aspire.cli` | Creates, runs, and inspects the AppHost (`aspire start`, `aspire ps`); see the `aspire-orchestration` skill. |
 | EF Core CLI | `dotnet-ef` | Only with EF Core: scaffolds migrations and generates deployment scripts. |
 
 The pre-commit hook formats staged C# files as a safety net; formatting still happens during the work, before review. The pre-push hook runs `scripts/verify.sh` and rejects edits to migrations already on the shared branch. `HUSKY=0` skips hooks, for CI or emergencies. In a repository that already uses Node, also scan staged files for secrets with a `secretlint` pre-commit task.
