@@ -189,14 +189,6 @@
         "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
       }
     },
-    "git-commit": {
-      "status": "pristine",
-      "upstream": {
-        "repo": "https://github.com/github/awesome-copilot.git",
-        "path": "skills/git-commit",
-        "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca"
-      }
-    },
     "grill-with-docs": {
       "status": "pristine",
       "upstream": {
