@@ -90,7 +90,7 @@
       "upstream": {
         "repo": "https://github.com/jgraph/drawio-mcp.git",
         "path": "plugins/claude-code/skills/drawio",
-        "commit": "a180a6306781f224fd7108e0c634b9a9d698202b"
+        "commit": "d6e6e6d1f061aac503bfa3dcb37367d89264f025"
       }
     },
     "grilling": {
@@ -170,7 +170,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/implement",
-        "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
+        "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470"
       },
       "note": "Delegates to testing and code-review; leaves changes uncommitted; promoted from project copies. Explicit invocation only."
     },
@@ -188,7 +188,7 @@
       "upstream": {
         "repo": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/improve-codebase-architecture",
-        "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
+        "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470"
       }
     },
     "pr": {
