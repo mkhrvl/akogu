@@ -68,7 +68,7 @@ Integration test projects own a collection-scoped database container that migrat
 ## Commands
 
 ```sh
-dotnet test --project path/to/Tests.Unit.csproj --filter-method "Namespace.Type.Method"
+dotnet test --project path/to/Tests.Unit.csproj
 ./scripts/test-integration.sh [<project>] --filter-class "Namespace.Type"
 ./scripts/verify.sh --all
 ```

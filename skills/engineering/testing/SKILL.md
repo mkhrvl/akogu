@@ -5,52 +5,31 @@ description: Use when adding, changing, debugging, reviewing, or running tests, 
 
 # Testing
 
-Follow the repository's testing conventions and validate behavior at the appropriate test level.
+Repository testing guidance and existing tests take precedence over this skill.
 
-## Workflow
+## What to run
 
-1. Read repository guidance and existing testing documentation.
-2. Inspect representative tests and test infrastructure as needed to resolve conventions.
-3. Infer conventions from repository evidence. Do not assume a language, framework, or library.
-4. Put each behavior at the cheapest test level that reliably owns its failure mode.
-5. Use the relevant references when designing tests, choosing test doubles, or deciding what to run.
-6. Report what was tested, skipped, or left as a coverage gap.
+- Unit and architecture tests: the whole project, every time.
+- Integration tests: only the affected classes.
+- E2E: only when requested, required by the repository, or when no narrower test can prove the behavior.
 
-## Repository testing guide
+When a test fails, classify it first: implementation bug, missed dependency, stale test, environment, or existing breakage. Broaden expensive runs only when the failure reveals another affected area. Full regression runs belong to CI unless the repository says otherwise.
 
-Prefer an existing `testing.md`, `TESTING.md`, `docs/testing.md`, or equivalent. Do not create a competing document.
+## What to write
 
-Create or update testing guidance only when conventions are missing, materially outdated, or the task establishes new conventions.
+- Put each behavior at the cheapest level that reliably catches its failure. Repeat it at a higher level only when that boundary adds a new way to fail.
+- Check results through the interface callers use. Query storage directly only when persistence is what you are testing.
+- Take expected values from requirements or worked examples, never by repeating the production calculation.
+- Replace external or nondeterministic dependencies, not internal collaborators.
 
-Keep it concise and project-specific. Record only stable conventions the repository actually uses, such as:
+## Test-first
 
-- test framework, runner, assertion, mocking, and test-data libraries
-- test levels and ownership
-- folder and naming conventions
-- database, container, HTTP, or application-host test infrastructure
-- fixtures, collections, and time-testing conventions
-- test and verification commands
-- known framework-specific exceptions
+Use TDD when a failing test defines the contract or reproduces a bug, not for every change. Work one behavior at a time, and confirm each test fails for the intended reason.
 
-Avoid duplicating generic testing rules from this skill or its references.
+## Testing guide
 
-## Test design
+Update the repository's existing testing guide rather than adding another, and only when conventions are missing, outdated, or changed by this task.
 
-Test observable behavior through stable public seams rather than implementation details.
+## Done when
 
-## TDD
-
-Use TDD when a failing test helps define the contract or reproduce a bug. Do not require it for every change.
-
-Work one behavior at a time:
-
-1. Write one failing test for the next behavior and confirm it fails for the intended reason.
-2. Make the smallest change that passes it.
-3. Refactor without changing behavior.
-4. Repeat. Choose the next test only after this cycle is green, so it reflects what the last cycle taught.
-
-## References
-
-- [Focused testing](references/focused-testing.md) — read when choosing which tests and verification scopes to run.
-- [Test design](references/tests.md) — read when adding, changing, or reviewing tests.
-- [Mocking](references/mocking.md) — read when deciding whether or where to use test doubles.
+The changed behavior is validated or its gap is documented, and required tests and static checks pass. Report what was tested, skipped, or left uncovered.
