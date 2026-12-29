@@ -44,6 +44,8 @@ Use the `.slnx` solution format. Start with one application project organized by
 
 `Directory.Build.props` holds the settings shared by every project, and `Directory.Packages.props` every package version. NuGet audits direct and transitive packages by default from `net10.0`; lift a flagged transitive package with a `PackageVersion` entry.
 
+`UseArtifactsOutput` collects build output under `artifacts/` at the repository root: `artifacts/bin/<project>/<configuration>/`, with the configuration in lowercase. Set it in `Directory.Build.props`; the SDK rejects it in a project file. List `artifacts/` in `.gitignore` and `.dockerignore`, and write other generated files there too, such as test results, migration scripts, and binary logs. When adopting it in an existing repository, update every `bin/` and `obj/` path in scripts, Dockerfiles, CI, and docs, then delete the old folders so path patterns cannot match stale builds.
+
 When `nuget.config` lists more than one package source, add `<packageSourceMapping>` so each package ID pattern resolves from exactly one source (private prefixes to the private feed, `*` to nuget.org).
 
 Warnings stay warnings locally so work in progress builds, and fail in CI: `scripts/verify.sh` and the CI build pass `-p:TreatWarningsAsErrors=true` to the build that performs the restore, so NuGet audit warnings fail too. `.editorconfig` severities decide what counts: `suggestion` never fails, `warning` fails CI. A newly published advisory then fails CI until the package is updated.

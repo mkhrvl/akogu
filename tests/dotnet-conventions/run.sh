@@ -42,7 +42,7 @@ cp "$here/Accepted.cs" "$app/"
 echo 'namespace Sample.Web.Features; internal sealed class Generated;' >"$app/Tool.g.cs"
 echo 'namespace Sample.Web.Features; internal sealed partial class Partial;' >"$app/Partial.Mapping.cs"
 run_tests() {
-  dotnet "$tests/bin/Debug/net10.0/Sample.Tests.Architecture.dll"
+  dotnet artifacts/bin/Sample.Tests.Architecture/debug/Sample.Tests.Architecture.dll
 }
 dotnet build -m:1 -p:UseSharedCompilation=false -p:TreatWarningsAsErrors=true
 run_tests
