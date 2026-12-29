@@ -295,5 +295,10 @@
       },
       "note": "Added a caveat to the Common starts source row: decompiled fallback (packages without PDBs, e.g. BlazorBlueprint.Components) drops property initializers, so confirm defaults and behavior with ilspycmd."
     }
+  },
+  "skills/experimental": {
+    "kiss": {
+      "status": "local"
+    }
   }
 }

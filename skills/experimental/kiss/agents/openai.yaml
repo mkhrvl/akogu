@@ -1,0 +1,5 @@
+interface:
+  display_name: "KISS"
+  short_description: "Look for simplification opportunities"
+policy:
+  allow_implicit_invocation: false

@@ -6,7 +6,7 @@
 
 | Path | Contents | Linked into |
 | --- | --- | --- |
-| `skills/<group>/` | Global skills for every agent, grouped by the kind of work: `engineering`, `productivity`, `dotnet`, `aspire`, `web` | `~/.agents/skills`, `~/.claude/skills` |
+| `skills/<group>/` | Global skills for every agent, grouped by the kind of work: `engineering`, `productivity`, `dotnet`, `aspire`, `web`; `experimental` holds skills still being tried out, all user-invoked | `~/.agents/skills`, `~/.claude/skills` |
 | `codex/skills/` | Codex-only skills | `~/.agents/skills` |
 | `claude/skills/` | Claude Code-only skills | `~/.claude/skills` |
 | `projects/<repo>/skills/` | Snapshot copies of a project's local skills | Not linked |
