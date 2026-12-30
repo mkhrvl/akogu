@@ -299,7 +299,7 @@
   "skills/experimental": {
     "kiss": {
       "status": "local",
-      "note": "Simpler means less for a reader to hold, not fewer lines. Opportunities are disproved first, cross-reviewed by the other model family (Codex or Claude Opus), and reported as deletions or reshapes with before/after code. Explicit invocation only."
+      "note": "Simpler means less for a reader to hold, not fewer lines. Claude and Codex search independently, each disproves what the other found, and survivors are reported as deletions or reshapes with before/after code, plus what was dropped. Explicit invocation only."
     }
   }
 }
