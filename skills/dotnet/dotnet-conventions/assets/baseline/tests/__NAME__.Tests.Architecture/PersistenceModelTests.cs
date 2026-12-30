@@ -28,7 +28,7 @@ public sealed class PersistenceModelTests
             "Set HasPrecision(precision, scale)"
         );
 
-    /// <summary>One entry per context, configured as in production. Reading the model opens no connection.</summary>
+    // One entry per context, configured as in production. Reading the model opens no connection.
     private static IEnumerable<DbContext> CreateContexts() =>
         throw new NotImplementedException(
             "Return the application's contexts, or delete this file without EF Core."

@@ -32,9 +32,9 @@ Group related methods. Order private helpers by first caller, or by responsibili
 
 Use a local function only when it is small, algorithmic, used by one method, and clearer beside its caller: parsing, traversal, formatting, or calculation details. Use a private method for I/O, mapping, validation, persistence, communication, domain behavior, substantial branching, or behavior that may grow independently. Endpoints, handlers, and workers default to private methods.
 
-## Comments and documentation
+## Comments
 
-Comment only a non-obvious why, constraint, workaround, or trade-off that names and structure cannot carry, and leave rationale recorded in an ADR to the ADR. Require XML documentation for public APIs, reusable libraries, and framework extension points whose consumers need contract, usage, exception, lifecycle, ownership, thread-safety, or call-order information; set CS1591 to `warning` for such a project's folder in `.editorconfig` so the build reports gaps. Ordinary implementation details go without.
+Comment only what a reader would otherwise get wrong: a non-obvious why, constraint, workaround, trade-off, or external quirk. Write it as a short `//` beside the code it explains. A reason recorded in an ADR stays in the ADR.
 
 ## Async and cancellation
 

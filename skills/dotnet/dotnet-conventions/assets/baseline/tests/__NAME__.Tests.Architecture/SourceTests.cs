@@ -8,7 +8,6 @@ using static __NAME__.Tests.Architecture.ApplicationCode;
 
 namespace __NAME__.Tests.Architecture;
 
-/// <summary>Rules that the compiled assembly cannot show.</summary>
 public sealed partial class SourceTests
 {
     // The first major version that needs a commercial license, or 0 for a package that is never used.

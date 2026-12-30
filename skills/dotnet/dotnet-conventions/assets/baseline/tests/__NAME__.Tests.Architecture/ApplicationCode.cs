@@ -7,7 +7,7 @@ using Type = System.Type;
 
 namespace __NAME__.Tests.Architecture;
 
-/// <summary>The production code the convention tests inspect. Adapt this file to the repository.</summary>
+// Adapt this file to the repository.
 internal static class ApplicationCode
 {
     public const BindingFlags Declared =
@@ -17,7 +17,7 @@ internal static class ApplicationCode
         | BindingFlags.Static
         | BindingFlags.DeclaredOnly;
 
-    /// <summary>One entry per application or module project, whose root namespace must equal its assembly name.</summary>
+    // One entry per application or module project, whose root namespace must equal its assembly name.
     public static readonly IReadOnlyList<Assembly> Assemblies = [typeof(Program).Assembly];
 
     private static readonly ArchUnitNET.Domain.Architecture Architecture = new ArchLoader()
@@ -37,7 +37,6 @@ internal static class ApplicationCode
             areas.Any(area => IsIn(type.Namespace, type.Assembly.GetName().Name!, area))
         );
 
-    /// <summary>Every dependency from the given areas, including those inside async methods and lambdas.</summary>
     public static IEnumerable<(string Origin, ITypeDependency Dependency)> DependenciesOf(
         params string[] areas
     ) =>
@@ -60,10 +59,7 @@ internal static class ApplicationCode
         member.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false)
         || (member.DeclaringType is { } declaringType && IsGenerated(declaringType));
 
-    /// <summary>
-    /// Fails on any offender that is not exempt, and on any exemption that no longer applies. An exemption is a
-    /// decision of this repository, so give it a comment with the reason or the ADR.
-    /// </summary>
+    // An exemption is a decision of this repository, so give it a comment with the reason or the ADR.
     public static void ShouldBeEmpty(
         IEnumerable<string> offenders,
         string because,
