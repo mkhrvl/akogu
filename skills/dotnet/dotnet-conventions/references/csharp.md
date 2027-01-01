@@ -24,6 +24,8 @@ For inbound JSON, let [request validation](http.md) handle omissions. System.Tex
 
 ## Expressions
 
+As a rule of thumb, when several forms would work, write the one that names the intent, so a reader can tell the choice was deliberate. For example, prefer `string.Empty` to `""`, `is null` to `== null`, and `string.IsNullOrWhiteSpace(value)` to a hand-written check; judge other cases by the same test. Use the plain form where the language requires it: `""` in constants, patterns, attributes, and default parameters, and `== null` in expression trees such as EF Core queries.
+
 Use `var` when construction or a simple transformation makes the type apparent; state the type when the result shape, nullability, or domain meaning benefits from being visible. Use collection expressions when the target type is clear and no comparer, capacity, or specialized construction is needed. Use expression bodies for trivial forwarding, formatting, or error definitions, and block bodies for branching, validation, data access, or orchestration.
 
 ## Member order and helpers
