@@ -126,7 +126,7 @@ public sealed partial class SourceTests
         // EF Core prefixes migration files with a timestamp, including hand-written migrations.
         if (
             type is not ClassDeclarationSyntax
-            || MigrationTimestampRegex().Replace(stem, "") != name
+            || MigrationTimestampRegex().Replace(stem, string.Empty) != name
         )
             return false;
 
@@ -194,6 +194,36 @@ public sealed partial class SourceTests
 
         return false;
     }
+
+    [Fact]
+    public void Empty_strings_are_written_as_string_Empty() =>
+        ShouldBeEmpty(
+            from file in SourceFiles("src").Concat(SourceFiles("tests"))
+            where !MigrationTimestampRegex().IsMatch(Path.GetFileName(file))
+            from literal in Parse(file).DescendantNodes().OfType<LiteralExpressionSyntax>()
+            where
+                literal.IsKind(SyntaxKind.StringLiteralExpression)
+                && literal.Token.ValueText.Length == 0
+                && !NeedsConstant(literal)
+            select $"{file}:{literal.GetLocation().GetLineSpan().StartLinePosition.Line + 1}",
+            "Use string.Empty. Constants, patterns, attributes, and default parameters keep the literal."
+        );
+
+    private static bool NeedsConstant(LiteralExpressionSyntax literal) =>
+        literal
+            .Ancestors()
+            .Any(ancestor =>
+                ancestor switch
+                {
+                    AttributeSyntax
+                    or ParameterSyntax
+                    or ConstantPatternSyntax
+                    or CaseSwitchLabelSyntax => true,
+                    FieldDeclarationSyntax field => field.Modifiers.Any(SyntaxKind.ConstKeyword),
+                    LocalDeclarationStatementSyntax local => local.IsConst,
+                    _ => false,
+                }
+            );
 
     [Fact]
     public void Fact_and_Theory_classes_end_with_Tests() =>

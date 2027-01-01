@@ -31,7 +31,7 @@ echo "Architecture tests"
 awk -v mode="$mode" '
   /public void / {
     rule = $3; sub(/\(.*/, "", rule)
-    show = mode != "--tests" || rule ~ /^(Fact_and_Theory|Packages_|Every_project_)/
+    show = mode != "--tests" || rule ~ /^(Empty_strings_|Fact_and_Theory|Packages_|Every_project_)/
     gsub(/_/, " ", rule)
     if (show) print "- " rule
   }
